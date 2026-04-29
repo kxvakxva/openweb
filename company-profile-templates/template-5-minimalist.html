@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{company_name}} — Company Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#111111',
+            muted: '#888888',
+            light: '#f5f5f5',
+            border: '#e5e5e5',
+            'border-light': '#f0f0f0',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          letterSpacing: {
+            'widest-xl': '0.2em',
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Smooth reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger children */
+    .reveal-stagger > .reveal:nth-child(1) { transition-delay: 0s; }
+    .reveal-stagger > .reveal:nth-child(2) { transition-delay: 0.08s; }
+    .reveal-stagger > .reveal:nth-child(3) { transition-delay: 0.16s; }
+    .reveal-stagger > .reveal:nth-child(4) { transition-delay: 0.24s; }
+    .reveal-stagger > .reveal:nth-child(5) { transition-delay: 0.32s; }
+    .reveal-stagger > .reveal:nth-child(6) { transition-delay: 0.40s; }
+
+    /* Underline link hover effect */
+    .link-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .link-underline::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: #111;
+      transform: scaleX(1);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .link-underline:hover::after {
+      transform: scaleX(0);
+      transform-origin: right;
+    }
+
+    /* Service row hover line */
+    .service-row {
+      position: relative;
+    }
+    .service-row::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -2rem;
+      right: -2rem;
+      bottom: 0;
+      background: #fafafa;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: -1;
+    }
+    .service-row:hover::before {
+      opacity: 1;
+    }
+
+    /* Custom selection */
+    ::selection {
+      background: #111;
+      color: #fff;
+    }
+
+    /* Smooth scrollbar */
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: #ccc transparent;
+    }
+
+    /* Mobile menu transition */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.4s ease;
+      opacity: 0;
+    }
+    .mobile-menu.is-open {
+      max-height: 320px;
+      opacity: 1;
+    }
+
+    /* Hamburger animation */
+    .hamburger-line {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .hamburger.is-active .hamburger-line:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+    .hamburger.is-active .hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.is-active .hamburger-line:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* Form input focus */
+    input:focus, textarea:focus {
+      border-color: #111 !important;
+    }
+
+    /* Portfolio image placeholder shimmer */
+    .img-placeholder {
+      background: linear-gradient(110deg, #f0f0f0 8%, #f8f8f8 18%, #f0f0f0 33%);
+      background-size: 200% 100%;
+      animation: shimmer 1.8s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  </style>
+</head>
+<body class="font-sans text-dark antialiased bg-white overflow-x-hidden">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       NAVIGATION — Ultra-clean, backdrop-blur, minimal
+  ════════════════════════════════════════════════════════════════ -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16">
+      <div class="flex items-center justify-between h-[72px]">
+        <!-- Logo -->
+        <a href="#" class="text-dark text-[15px] font-medium tracking-tight">
+          {{company_name}}
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center gap-10">
+          <a href="#about" class="text-[13px] tracking-wide text-muted hover:text-dark transition-colors duration-300">About</a>
+          <a href="#services" class="text-[13px] tracking-wide text-muted hover:text-dark transition-colors duration-300">Services</a>
+          <a href="#work" class="text-[13px] tracking-wide text-muted hover:text-dark transition-colors duration-300">Work</a>
+          <a href="#contact" class="text-[13px] tracking-wide text-muted hover:text-dark transition-colors duration-300">Contact</a>
+        </div>
+
+        <!-- Hamburger -->
+        <button id="menuToggle" class="hamburger md:hidden relative w-6 h-6 flex flex-col items-center justify-center gap-[5px]" aria-label="Menu">
+          <span class="hamburger-line block w-5 h-[1.5px] bg-dark origin-center"></span>
+          <span class="hamburger-line block w-5 h-[1.5px] bg-dark origin-center"></span>
+          <span class="hamburger-line block w-5 h-[1.5px] bg-dark origin-center"></span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="mobile-menu md:hidden">
+        <div class="pb-8 pt-2 flex flex-col gap-6 border-t border-border-light">
+          <a href="#about" class="text-[14px] tracking-wide text-muted hover:text-dark transition-colors duration-300 mobile-link">About</a>
+          <a href="#services" class="text-[14px] tracking-wide text-muted hover:text-dark transition-colors duration-300 mobile-link">Services</a>
+          <a href="#work" class="text-[14px] tracking-wide text-muted hover:text-dark transition-colors duration-300 mobile-link">Work</a>
+          <a href="#contact" class="text-[14px] tracking-wide text-muted hover:text-dark transition-colors duration-300 mobile-link">Contact</a>
+        </div>
+      </div>
+    </div>
+    <!-- Nav bottom line -->
+    <div class="h-[1px] bg-border-light"></div>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       HERO — Minimal, large light-weight heading, editorial
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="hero" class="min-h-screen flex items-center pt-[72px]">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16 w-full py-24 md:py-32 lg:py-40">
+      <div class="grid grid-cols-12 gap-4">
+        <!-- Left label column -->
+        <div class="col-span-12 lg:col-span-3 flex items-start pt-2 mb-6 lg:mb-0">
+          <p class="text-[11px] tracking-widest-xl uppercase text-muted font-medium">Est. {{company_established_year}}</p>
+        </div>
+
+        <!-- Main content -->
+        <div class="col-span-12 lg:col-span-9">
+          <h1 class="text-[clamp(2.4rem,5.5vw,5.5rem)] font-extralight text-dark leading-[1.05] tracking-tight mb-10 max-w-[900px]">
+            {{company_tagline}}
+          </h1>
+
+          <p class="text-muted text-[17px] md:text-lg leading-relaxed max-w-[520px] mb-14 font-light">
+            {{company_description_short}}
+          </p>
+
+          <div class="flex items-center gap-10">
+            <a href="#about" class="link-underline text-dark text-[13px] font-medium tracking-wide">
+              Discover more
+            </a>
+            <a href="#contact" class="text-muted text-[13px] tracking-wide hover:text-dark transition-colors duration-300">
+              Get in touch
+              <span class="inline-block ml-1 transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       ABOUT — Asymmetric 4+8 grid, thin border dividers
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="about" class="py-28 md:py-36 lg:py-44 border-t border-border">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16">
+      <div class="grid grid-cols-12 gap-6 lg:gap-12 reveal">
+        <!-- Label column -->
+        <div class="col-span-12 lg:col-span-3 mb-4 lg:mb-0">
+          <p class="text-[11px] tracking-widest-xl uppercase text-muted font-medium">About</p>
+        </div>
+
+        <!-- Content column -->
+        <div class="col-span-12 lg:col-span-9">
+          <h2 class="text-[clamp(1.8rem,3.2vw,3rem)] font-extralight text-dark leading-[1.2] tracking-tight mb-14 max-w-[720px]">
+            {{about_heading}}
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-10 md:gap-16">
+            <p class="text-muted text-[15px] leading-[1.8] font-light">{{about_description}}</p>
+            <p class="text-muted text-[15px] leading-[1.8] font-light">{{about_description_2}}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-12 gap-6 lg:gap-12 mt-24 md:mt-32 reveal">
+        <div class="col-span-12 lg:col-span-3"></div>
+        <div class="col-span-12 lg:col-span-9">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-0 reveal-stagger">
+            <div class="reveal border-t border-border pt-8 pr-8 pb-4">
+              <p class="text-[clamp(2rem,3vw,3.2rem)] font-extralight text-dark tracking-tight leading-none">{{stat_years}}</p>
+              <p class="text-muted text-[12px] tracking-widest uppercase mt-4 font-medium">Years</p>
+            </div>
+            <div class="reveal border-t border-border pt-8 pr-8 pb-4">
+              <p class="text-[clamp(2rem,3vw,3.2rem)] font-extralight text-dark tracking-tight leading-none">{{stat_projects}}</p>
+              <p class="text-muted text-[12px] tracking-widest uppercase mt-4 font-medium">Projects</p>
+            </div>
+            <div class="reveal border-t border-border pt-8 pr-8 pb-4">
+              <p class="text-[clamp(2rem,3vw,3.2rem)] font-extralight text-dark tracking-tight leading-none">{{stat_clients}}</p>
+              <p class="text-muted text-[12px] tracking-widest uppercase mt-4 font-medium">Clients</p>
+            </div>
+            <div class="reveal border-t border-border pt-8 pr-8 pb-4">
+              <p class="text-[clamp(2rem,3vw,3.2rem)] font-extralight text-dark tracking-tight leading-none">{{stat_employees}}</p>
+              <p class="text-muted text-[12px] tracking-widest uppercase mt-4 font-medium">People</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       VISION & MISSION — Side by side, uppercase labels
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="py-28 md:py-36 lg:py-44 border-t border-border bg-light">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16">
+      <div class="grid grid-cols-12 gap-6 lg:gap-12">
+        <!-- Label column -->
+        <div class="col-span-12 lg:col-span-3 mb-4 lg:mb-0 reveal">
+          <p class="text-[11px] tracking-widest-xl uppercase text-muted font-medium">Philosophy</p>
+        </div>
+
+        <!-- Content -->
+        <div class="col-span-12 lg:col-span-9">
+          <div class="grid md:grid-cols-2 gap-16 md:gap-20">
+            <div class="reveal">
+              <p class="text-[11px] tracking-widest-xl uppercase text-muted font-medium mb-8">Vision</p>
+              <p class="text-dark text-xl md:text-[22px] leading-[1.6] font-extralight">{{company_vision}}</p>
+            </div>
+            <div class="reveal">
+              <p class="text-[11px] tracking-widest-xl uppercase text-muted font-medium mb-8">Mission</p>
+              <p class="text-dark text-xl md:text-[22px] leading-[1.6] font-extralight">{{company_mission}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SERVICES — List/row format, numbered, border-top dividers
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="services" class="py-28 md:py-36 lg:py-44 border-t border-border">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16">
+      <!-- Section header -->
+      <div class="grid grid-cols-12 gap-6 lg:gap-12 mb-20 md:mb-28 reveal">
+        <div class="col-span-12 lg:col-span-3">
+          <p class="text-[11px] tracking-widest-xl uppercase text-muted font-medium">Services</p>
+        </div>
+        <div class="col-span-12 lg:col-span-9">
+          <h2 class="text-[clamp(1.8rem,3.2vw,3rem)] font-extralight text-dark leading-[1.2] tracking-tight max-w-[680px]">
+            {{services_description}}
+          </h2>
+        </div>
+      </div>
+
+      <!-- Service rows -->
+      <div class="reveal-stagger">
+        <!-- Service 01 -->
+        <div class="service-row relative reveal">
+          <div class="grid grid-cols-12 gap-4 lg:gap-8 py-8 md:py-10 border-t border-border items-baseline">
+            <div class="col-span-2 lg:col-span-1">
+              <span class="text-muted text-[13px] font-light tabular-nums">01</span>
+            </div>
+            <div class="col-span-10 lg:col-span-4">
+              <h3 class="text-dark text-[17px] md:text-lg font-normal tracking-tight">{{service_1_title}}</h3>
+            </div>
+            <div class="col-span-12 lg:col-span-7 mt-2 lg:mt-0">
+              <p class="text-muted text-[15px] leading-[1.7] font-light">{{service_1_description}}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 02 -->
+        <div class="service-row relative reveal">
+          <div class="grid grid-cols-12 gap-4 lg:gap-8 py-8 md:py-10 border-t border-border items-baseline">
+            <div class="col-span-2 lg:col-span-1">
+              <span class="text-muted text-[13px] font-light tabular-nums">02</span>
+            </div>
+            <div class="col-span-10 lg:col-span-4">
+              <h3 class="text-dark text-[17px] md:text-lg font-normal tracking-tight">{{service_2_title}}</h3>
+            </div>
+            <div class="col-span-12 lg:col-span-7 mt-2 lg:mt-0">
+              <p class="text-muted text-[15px] leading-[1.7] font-light">{{service_2_description}}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 03 -->
+        <div class="service-row relative reveal">
+          <div class="grid grid-cols-12 gap-4 lg:gap-8 py-8 md:py-10 border-t border-border items-baseline">
+            <div class="col-span-2 lg:col-span-1">
+              <span class="text-muted text-[13px] font-light tabular-nums">03</span>
+            </div>
+            <div class="col-span-10 lg:col-span-4">
+              <h3 class="text-dark text-[17px] md:text-lg font-normal tracking-tight">{{service_3_title}}</h3>
+            </div>
+            <div class="col-span-12 lg:col-span-7 mt-2 lg:mt-0">
+              <p class="text-muted text-[15px] leading-[1.7] font-light">{{service_3_description}}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 04 -->
+        <div class="service-row relative reveal">
+          <div class="grid grid-cols-12 gap-4 lg:gap-8 py-8 md:py-10 border-t border-border items-baseline">
+            <div class="col-span-2 lg:col-span-1">
+              <span class="text-muted text-[13px] font-light tabular-nums">04</span>
+            </div>
+            <div class="col-span-10 lg:col-span-4">
+              <h3 class="text-dark text-[17px] md:text-lg font-normal tracking-tight">{{service_4_title}}</h3>
+            </div>
+            <div class="col-span-12 lg:col-span-7 mt-2 lg:mt-0">
+              <p class="text-muted text-[15px] leading-[1.7] font-light">{{service_4_description}}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 05 -->
+        <div class="service-row relative reveal">
+          <div class="grid grid-cols-12 gap-4 lg:gap-8 py-8 md:py-10 border-t border-border items-baseline">
+            <div class="col-span-2 lg:col-span-1">
+              <span class="text-muted text-[13px] font-light tabular-nums">05</span>
+            </div>
+            <div class="col-span-10 lg:col-span-4">
+              <h3 class="text-dark text-[17px] md:text-lg font-normal tracking-tight">{{service_5_title}}</h3>
+            </div>
+            <div class="col-span-12 lg:col-span-7 mt-2 lg:mt-0">
+              <p class="text-muted text-[15px] leading-[1.7] font-light">{{service_5_description}}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 06 -->
+        <div class="service-row relative reveal">
+          <div class="grid grid-cols-12 gap-4 lg:gap-8 py-8 md:py-10 border-t border-b border-border items-baseline">
+            <div class="col-span-2 lg:col-span-1">
+              <span class="text-muted text-[13px] font-light tabular-nums">06</span>
+            </div>
+            <div class="col-span-10 lg:col-span-4">
+              <h3 class="text-dark text-[17px] md:text-lg font-normal tracking-tight">{{service_6_title}}</h3>
+            </div>
+            <div class="col-span-12 lg:col-span-7 mt-2 lg:mt-0">
+              <p class="text-muted text-[15px] leading-[1.7] font-light">{{service_6_description}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       PORTFOLIO / WORK — Alternating left-right, large images
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="work" class="py-28 md:py-36 lg:py-44 border-t border-border bg-light">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16">
+      <!-- Section header -->
+      <div class="grid grid-cols-12 gap-6 lg:gap-12 mb-20 md:mb-28 reveal">
+        <div class="col-span-12 lg:col-span-3">
+          <p class="text-[11px] tracking-widest-xl uppercase text-muted font-medium">Selected Work</p>
+        </div>
+        <div class="col-span-12 lg:col-span-9">
+          <h2 class="text-[clamp(1.8rem,3.2vw,3rem)] font-extralight text-dark leading-[1.2] tracking-tight max-w-[680px]">
+            {{portfolio_description}}
+          </h2>
+        </div>
+      </div>
+
+      <!-- Project 1 — Image Left -->
+      <div class="grid grid-cols-12 gap-6 lg:gap-12 items-center mb-20 md:mb-32 reveal">
+        <div class="col-span-12 lg:col-span-7">
+          <div class="img-placeholder aspect-[4/3] w-full flex items-center justify-center">
+            <div class="text-center text-muted/60">
+              <svg class="w-10 h-10 mx-auto mb-3 opacity-40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg>
+              <p class="text-[12px] tracking-wide">{{project_1_image}}</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-span-12 lg:col-span-4 lg:col-start-9">
+          <p class="text-[11px] tracking-widest-xl uppercase text-muted font-medium mb-5">{{project_1_category}}</p>
+          <h3 class="text-2xl md:text-[28px] font-extralight text-dark tracking-tight leading-snug mb-5">{{project_1_title}}</h3>
+          <p class="text-muted text-[15px] leading-[1.7] font-light">{{project_1_description}}</p>
+        </div>
+      </div>
+
+      <!-- Project 2 — Image Right -->
+      <div class="grid grid-cols-12 gap-6 lg:gap-12 items-center mb-20 md:mb-32 reveal">
+        <div class="col-span-12 lg:col-span-4 order-2 lg:order-1">
+          <p class="text-[11px] tracking-widest-xl uppercase text-muted font-medium mb-5">{{project_2_category}}</p>
+          <h3 class="text-2xl md:text-[28px] font-extralight text-dark tracking-tight leading-snug mb-5">{{project_2_title}}</h3>
+          <p class="text-muted text-[15px] leading-[1.7] font-light">{{project_2_description}}</p>
+        </div>
+        <div class="col-span-12 lg:col-span-7 lg:col-start-6 order-1 lg:order-2">
+          <div class="img-placeholder aspect-[4/3] w-full flex items-center justify-center">
+            <div class="text-center text-muted/60">
+              <svg class="w-10 h-10 mx-auto mb-3 opacity-40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg>
+              <p class="text-[12px] tracking-wide">{{project_2_image}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 — Image Left -->
+      <div class="grid grid-cols-12 gap-6 lg:gap-12 items-center reveal">
+        <div class="col-span-12 lg:col-span-7">
+          <div class="img-placeholder aspect-[4/3] w-full flex items-center justify-center">
+            <div class="text-center text-muted/60">
+              <svg class="w-10 h-10 mx-auto mb-3 opacity-40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg>
+              <p class="text-[12px] tracking-wide">{{project_3_image}}</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-span-12 lg:col-span-4 lg:col-start-9">
+          <p class="text-[11px] tracking-widest-xl uppercase text-muted font-medium mb-5">{{project_3_category}}</p>
+          <h3 class="text-2xl md:text-[28px] font-extralight text-dark tracking-tight leading-snug mb-5">{{project_3_title}}</h3>
+          <p class="text-muted text-[15px] leading-[1.7] font-light">{{project_3_description}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       CLIENTS — Simple text grid + Testimonial
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="py-28 md:py-36 lg:py-44 border-t border-border">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16">
+      <!-- Clients grid -->
+      <div class="grid grid-cols-12 gap-6 lg:gap-12 mb-24 md:mb-32 reveal">
+        <div class="col-span-12 lg:col-span-3 mb-4 lg:mb-0">
+          <p class="text-[11px] tracking-widest-xl uppercase text-muted font-medium">Trusted By</p>
+        </div>
+        <div class="col-span-12 lg:col-span-9">
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-x-12 gap-y-10 reveal-stagger">
+            <div class="reveal">
+              <p class="text-dark text-[15px] font-normal tracking-tight">{{client_1_name}}</p>
+            </div>
+            <div class="reveal">
+              <p class="text-dark text-[15px] font-normal tracking-tight">{{client_2_name}}</p>
+            </div>
+            <div class="reveal">
+              <p class="text-dark text-[15px] font-normal tracking-tight">{{client_3_name}}</p>
+            </div>
+            <div class="reveal">
+              <p class="text-dark text-[15px] font-normal tracking-tight">{{client_4_name}}</p>
+            </div>
+            <div class="reveal">
+              <p class="text-dark text-[15px] font-normal tracking-tight">{{client_5_name}}</p>
+            </div>
+            <div class="reveal">
+              <p class="text-dark text-[15px] font-normal tracking-tight">{{client_6_name}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial -->
+      <div class="border-t border-border pt-24 md:pt-32 reveal">
+        <div class="max-w-[760px] mx-auto text-center">
+          <svg class="w-8 h-8 mx-auto mb-10 text-border" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M11.3 2.6C6.1 5.1 3 9.3 3 14c0 3.3 2.4 6 5.4 6 2.6 0 4.6-2 4.6-4.4 0-2.3-1.7-4.2-4-4.5.3-2.4 2-4.8 4.6-6.5L11.3 2.6zm10 0C16.1 5.1 13 9.3 13 14c0 3.3 2.4 6 5.4 6 2.6 0 4.6-2 4.6-4.4 0-2.3-1.7-4.2-4-4.5.3-2.4 2-4.8 4.6-6.5L21.3 2.6z"/>
+          </svg>
+          <p class="text-dark text-xl md:text-2xl lg:text-[28px] font-extralight leading-[1.6] italic mb-10">
+            "{{testimonial_text}}"
+          </p>
+          <div>
+            <p class="text-dark text-[14px] font-medium tracking-tight">{{testimonial_author}}</p>
+            <p class="text-muted text-[13px] mt-1 font-light">{{testimonial_position}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       CONTACT — Asymmetric 5+7, underline inputs
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="contact" class="py-28 md:py-36 lg:py-44 border-t border-border bg-light">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16">
+      <div class="grid grid-cols-12 gap-6 lg:gap-12">
+        <!-- Left column — Info -->
+        <div class="col-span-12 lg:col-span-5 mb-12 lg:mb-0 reveal">
+          <p class="text-[11px] tracking-widest-xl uppercase text-muted font-medium mb-8">Contact</p>
+
+          <h2 class="text-[clamp(1.8rem,3.2vw,3rem)] font-extralight text-dark leading-[1.2] tracking-tight mb-6 max-w-[400px]">
+            Let's work<br>together
+          </h2>
+
+          <p class="text-muted text-[15px] leading-[1.7] font-light mb-14 max-w-[360px]">
+            {{contact_description}}
+          </p>
+
+          <div class="space-y-8">
+            <div>
+              <p class="text-[11px] tracking-widest-xl uppercase text-muted font-medium mb-3">Address</p>
+              <p class="text-dark text-[15px] font-light leading-relaxed">{{contact_address}}</p>
+            </div>
+            <div>
+              <p class="text-[11px] tracking-widest-xl uppercase text-muted font-medium mb-3">Phone</p>
+              <p class="text-dark text-[15px] font-light">{{contact_phone}}</p>
+            </div>
+            <div>
+              <p class="text-[11px] tracking-widest-xl uppercase text-muted font-medium mb-3">Email</p>
+              <p class="text-dark text-[15px] font-light">{{contact_email}}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column — Form -->
+        <div class="col-span-12 lg:col-span-6 lg:col-start-7 reveal">
+          <form class="space-y-10 pt-0 lg:pt-16">
+            <div class="grid md:grid-cols-2 gap-10">
+              <div>
+                <label class="text-[11px] tracking-widest-xl uppercase text-muted font-medium block mb-4">Name</label>
+                <input type="text" class="w-full bg-transparent border-0 border-b border-gray-300 pb-3 text-dark text-[15px] font-light outline-none transition-colors duration-300 placeholder:text-gray-300" placeholder="Your name">
+              </div>
+              <div>
+                <label class="text-[11px] tracking-widest-xl uppercase text-muted font-medium block mb-4">Email</label>
+                <input type="email" class="w-full bg-transparent border-0 border-b border-gray-300 pb-3 text-dark text-[15px] font-light outline-none transition-colors duration-300 placeholder:text-gray-300" placeholder="your@email.com">
+              </div>
+            </div>
+            <div>
+              <label class="text-[11px] tracking-widest-xl uppercase text-muted font-medium block mb-4">Subject</label>
+              <input type="text" class="w-full bg-transparent border-0 border-b border-gray-300 pb-3 text-dark text-[15px] font-light outline-none transition-colors duration-300 placeholder:text-gray-300" placeholder="Project inquiry">
+            </div>
+            <div>
+              <label class="text-[11px] tracking-widest-xl uppercase text-muted font-medium block mb-4">Message</label>
+              <textarea rows="4" class="w-full bg-transparent border-0 border-b border-gray-300 pb-3 text-dark text-[15px] font-light outline-none transition-colors duration-300 resize-none placeholder:text-gray-300" placeholder="Tell us about your project"></textarea>
+            </div>
+            <div class="pt-2">
+              <button type="submit" class="link-underline text-dark text-[13px] font-medium tracking-wide">
+                Send message
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FOOTER — Single line, copyright left, social right
+  ════════════════════════════════════════════════════════════════ -->
+  <footer class="border-t border-border">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16">
+      <!-- Footer description row -->
+      <div class="py-12 md:py-16 border-b border-border-light">
+        <div class="grid grid-cols-12 gap-6 lg:gap-12">
+          <div class="col-span-12 lg:col-span-3">
+            <p class="text-dark text-[15px] font-medium tracking-tight">{{company_name}}</p>
+          </div>
+          <div class="col-span-12 lg:col-span-5">
+            <p class="text-muted text-[14px] leading-[1.7] font-light">{{footer_description}}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <p class="text-muted text-[12px] tracking-wide font-light">
+          &copy; {{current_year}} {{company_name}}
+        </p>
+        <div class="flex items-center gap-8">
+          <a href="{{social_facebook}}" class="text-muted text-[12px] tracking-wide hover:text-dark transition-colors duration-300 font-light" target="_blank" rel="noopener">Facebook</a>
+          <a href="{{social_twitter}}" class="text-muted text-[12px] tracking-wide hover:text-dark transition-colors duration-300 font-light" target="_blank" rel="noopener">Twitter</a>
+          <a href="{{social_linkedin}}" class="text-muted text-[12px] tracking-wide hover:text-dark transition-colors duration-300 font-light" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="{{social_instagram}}" class="text-muted text-[12px] tracking-wide hover:text-dark transition-colors duration-300 font-light" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SCRIPTS — Mobile menu toggle + Scroll reveal
+  ════════════════════════════════════════════════════════════════ -->
+  <script>
+    // Mobile menu toggle
+    (function() {
+      const toggle = document.getElementById('menuToggle');
+      const menu = document.getElementById('mobileMenu');
+      const links = menu.querySelectorAll('.mobile-link');
+
+      toggle.addEventListener('click', function() {
+        toggle.classList.toggle('is-active');
+        menu.classList.toggle('is-open');
+      });
+
+      links.forEach(function(link) {
+        link.addEventListener('click', function() {
+          toggle.classList.remove('is-active');
+          menu.classList.remove('is-open');
+        });
+      });
+    })();
+
+    // Scroll reveal with IntersectionObserver
+    (function() {
+      var reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(function(el) { el.classList.add('is-visible'); });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      reveals.forEach(function(el) { observer.observe(el); });
+    })();
+
+    // Navbar hide/show on scroll
+    (function() {
+      var nav = document.querySelector('nav');
+      var lastScroll = 0;
+      var ticking = false;
+
+      window.addEventListener('scroll', function() {
+        if (!ticking) {
+          window.requestAnimationFrame(function() {
+            var currentScroll = window.pageYOffset;
+            if (currentScroll > lastScroll && currentScroll > 200) {
+              nav.style.transform = 'translateY(-100%)';
+              nav.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+            } else {
+              nav.style.transform = 'translateY(0)';
+            }
+            lastScroll = currentScroll;
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

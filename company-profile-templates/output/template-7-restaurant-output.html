@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nusantara Global — Company Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { inter: ['Inter', 'sans-serif'] },
+                    colors: {
+                        burgundy: { 50:'#fdf2f2', 100:'#fce4e4', 200:'#f9cfcf', 300:'#f3a5a5', 400:'#e87070', 500:'#d94444', 600:'#b91c1c', 700:'#991b1b', 800:'#7f1d1d', 900:'#611515' },
+                        gold: { 50:'#fdf8f0', 100:'#f9edda', 200:'#f2d9b3', 300:'#e8c08a', 400:'#d4a574', 500:'#c48b55', 600:'#a96f3e', 700:'#8a5730', 800:'#6e4528', 900:'#573722' },
+                        cream: { 50:'#fefdfb', 100:'#fdf9f3', 200:'#faf3e8', 300:'#f5e9d5', 400:'#eddcc0', 500:'#e2cba5' }
+                    }
+                }
+            }
+        }
+  </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal-left.active { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal-right.active { opacity: 1; transform: translateX(0); }
+        .hero-overlay { background: linear-gradient(135deg, rgba(97,21,21,0.88) 0%, rgba(127,29,29,0.75) 40%, rgba(212,165,116,0.45) 100%); }
+        .gold-line { background: linear-gradient(90deg, transparent, #d4a574, transparent); }
+        .warm-gradient { background: linear-gradient(180deg, #fdf9f3 0%, #fefdfb 50%, #faf3e8 100%); }
+        .card-hover { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+        .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(127,29,29,0.12); }
+        .nav-scrolled { background: rgba(97,21,21,0.97) !important; backdrop-filter: blur(12px); box-shadow: 0 2px 20px rgba(0,0,0,0.15); }
+        .pattern-dots { background-image: radial-gradient(circle, #d4a574 1px, transparent 1px); background-size: 24px 24px; }
+        .quote-mark { font-family: Georgia, serif; }
+    </style>
+</head>
+<body class="font-inter bg-cream-50 text-burgundy-800 antialiased">
+<!-- OpenWeb Floating Bar -->
+<div id="openweb-bar" style="position:fixed;top:0;left:0;right:0;z-index:99999;background:rgba(9,9,11,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.06);padding:10px 16px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <a href="../index.html" style="display:flex;align-items:center;gap:6px;text-decoration:none;">
+        <div style="width:24px;height:24px;background:#f54e00;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:10px;">O</div>
+        <span style="font-size:14px;font-weight:700;color:#fafafa;">Open<span style="color:#f54e00;">Web</span></span>
+      </a>
+      <span style="color:rgba(255,255,255,0.2);font-size:12px;">|</span>
+      <span style="color:#a1a1aa;font-size:12px;">Preview Template</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <a href="../templates.html" style="color:#a1a1aa;font-size:12px;text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.08);transition:all 0.2s;white-space:nowrap;" onmouseover="this.style.color='#fafafa';this.style.borderColor='rgba(255,255,255,0.2)'" onmouseout="this.style.color='#a1a1aa';this.style.borderColor='rgba(255,255,255,0.08)'">Lihat Semua</a>
+      <a href="../create.html?template=restaurant" style="background:#f54e00;color:#fff;font-size:12px;font-weight:700;text-decoration:none;padding:6px 16px;border-radius:999px;transition:all 0.2s;white-space:nowrap;" onmouseover="this.style.background='#ff6a2a'" onmouseout="this.style.background='#f54e00'">Buat Sekarang</a>
+    </div>
+  </div>
+</div>
+<div style="height:48px;"></div>
+<!-- End OpenWeb Floating Bar -->
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-gold-400 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-burgundy-900" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                    </div>
+                    <span class="text-xl font-bold text-white tracking-tight group-hover:text-gold-400 transition-colors">Nusantara Global</span>
+                </a>
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#about" class="text-sm text-white/80 hover:text-gold-400 transition-colors font-medium">About</a>
+                    <a href="#vision" class="text-sm text-white/80 hover:text-gold-400 transition-colors font-medium">Vision</a>
+                    <a href="#services" class="text-sm text-white/80 hover:text-gold-400 transition-colors font-medium">Services</a>
+                    <a href="#portfolio" class="text-sm text-white/80 hover:text-gold-400 transition-colors font-medium">Portfolio</a>
+                    <a href="#clients" class="text-sm text-white/80 hover:text-gold-400 transition-colors font-medium">Clients</a>
+                    <a href="#testimonial" class="text-sm text-white/80 hover:text-gold-400 transition-colors font-medium">Testimonial</a>
+                    <a href="#contact" class="px-6 py-2.5 bg-gold-400 text-burgundy-900 rounded-full text-sm font-semibold hover:bg-gold-300 transition-colors">Contact Us</a>
+                </div>
+                <!-- Mobile Hamburger -->
+                <button id="menuBtn" class="lg:hidden flex flex-col gap-1.5 p-2 group" aria-label="Toggle menu">
+                    <span class="block w-6 h-0.5 bg-white transition-all duration-300 origin-center" id="bar1"></span>
+                    <span class="block w-6 h-0.5 bg-white transition-all duration-300" id="bar2"></span>
+                    <span class="block w-4 h-0.5 bg-white transition-all duration-300 origin-center group-hover:w-6" id="bar3"></span>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="lg:hidden hidden bg-burgundy-800/98 backdrop-blur-lg border-t border-gold-400/20">
+            <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col gap-4">
+                <a href="#about" class="mobile-link text-white/80 hover:text-gold-400 py-2 text-sm font-medium transition-colors">About</a>
+                <a href="#vision" class="mobile-link text-white/80 hover:text-gold-400 py-2 text-sm font-medium transition-colors">Vision</a>
+                <a href="#services" class="mobile-link text-white/80 hover:text-gold-400 py-2 text-sm font-medium transition-colors">Services</a>
+                <a href="#portfolio" class="mobile-link text-white/80 hover:text-gold-400 py-2 text-sm font-medium transition-colors">Portfolio</a>
+                <a href="#clients" class="mobile-link text-white/80 hover:text-gold-400 py-2 text-sm font-medium transition-colors">Clients</a>
+                <a href="#testimonial" class="mobile-link text-white/80 hover:text-gold-400 py-2 text-sm font-medium transition-colors">Testimonial</a>
+                <a href="#contact" class="mt-2 px-6 py-2.5 bg-gold-400 text-burgundy-900 rounded-full text-sm font-semibold text-center hover:bg-gold-300 transition-colors">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="hero-banner.jpg" alt="Nusantara Global" class="w-full h-full object-cover">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+        <!-- Decorative dots -->
+        <div class="absolute top-20 right-10 w-40 h-40 pattern-dots opacity-10 rounded-full"></div>
+        <div class="absolute bottom-20 left-10 w-32 h-32 pattern-dots opacity-10 rounded-full"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+            <div class="max-w-3xl">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-px bg-gold-400"></div>
+                    <span class="text-gold-400 text-sm font-semibold tracking-[0.2em] uppercase">Est. 2008</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-6">
+                    Building the future with innovation, integrity, and excellence across Southeast Asia.
+                </h1>
+                <p class="text-lg sm:text-xl text-white/70 max-w-xl mb-10 leading-relaxed font-light">
+                    We are a leading multi-sector company delivering world-class solutions in technology, construction, and consulting since 2008.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#about" class="px-8 py-4 bg-gold-400 text-burgundy-900 rounded-full font-semibold hover:bg-gold-300 transition-all hover:shadow-lg hover:shadow-gold-400/25">
+                        Discover Our Story
+                    </a>
+                    <a href="#contact" class="px-8 py-4 border-2 border-white/30 text-white rounded-full font-semibold hover:border-gold-400 hover:text-gold-400 transition-all">
+                        Get in Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-white/40 text-xs tracking-widest uppercase">Scroll</span>
+            <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section id="about" class="py-20 md:py-28 warm-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="reveal-left">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-px bg-gold-400"></div>
+                        <span class="text-gold-500 text-sm font-semibold tracking-[0.15em] uppercase">About Us</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-burgundy-800 mb-6 leading-tight">A Legacy of Excellence & Innovation</h2>
+                    <p class="text-burgundy-800/70 leading-relaxed mb-5 text-base sm:text-lg">Founded in 2008, Nusantara Global has grown from a small consulting firm into a multi-sector powerhouse serving clients across Southeast Asia. Our commitment to quality and innovation has earned us the trust of over 200 companies worldwide.</p>
+                    <p class="text-burgundy-800/60 leading-relaxed text-base sm:text-lg">With a team of 150+ dedicated professionals, we combine deep industry expertise with cutting-edge technology to deliver solutions that drive real business results. Our track record speaks for itself — 500+ successful projects and counting.</p>
+                    <div class="mt-8 flex items-center gap-6">
+                        <div class="flex -space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-burgundy-700 border-2 border-cream-50 flex items-center justify-center text-white text-xs font-bold">C</div>
+                            <div class="w-10 h-10 rounded-full bg-gold-400 border-2 border-cream-50 flex items-center justify-center text-burgundy-900 text-xs font-bold">E</div>
+                            <div class="w-10 h-10 rounded-full bg-burgundy-600 border-2 border-cream-50 flex items-center justify-center text-white text-xs font-bold">F</div>
+                        </div>
+                        <span class="text-sm text-burgundy-800/60">Trusted by leading brands</span>
+                    </div>
+                </div>
+                <div class="reveal-right relative">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl shadow-burgundy-800/10">
+                        <div class="aspect-[4/5] bg-gradient-to-br from-burgundy-700 to-burgundy-900 flex items-center justify-center">
+                            <div class="text-center p-8">
+                                <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gold-400/20 flex items-center justify-center">
+                                    <svg class="w-10 h-10 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M8.1 13.34l2.83-2.83L3.91 3.5a4.008 4.008 0 000 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/></svg>
+                                </div>
+                                <p class="text-gold-400 font-semibold text-lg mb-2">Since 2008</p>
+                                <p class="text-white/60 text-sm">Crafting culinary excellence</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Decorative element -->
+                    <div class="absolute -bottom-4 -right-4 w-24 h-24 border-2 border-gold-400/30 rounded-2xl -z-10"></div>
+                    <div class="absolute -top-4 -left-4 w-16 h-16 bg-gold-400/10 rounded-full -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== VISION & MISSION ========== -->
+    <section id="vision" class="py-20 md:py-28 bg-burgundy-800 relative overflow-hidden">
+        <div class="absolute inset-0 pattern-dots opacity-[0.03]"></div>
+        <div class="absolute top-0 left-0 w-full h-px gold-line"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="text-gold-400 text-sm font-semibold tracking-[0.15em] uppercase">Our Purpose</span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mt-3">Vision & Mission</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+                <div class="reveal-left bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 md:p-10 hover:border-gold-400/30 transition-colors">
+                    <div class="w-14 h-14 rounded-xl bg-gold-400/15 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Our Vision</h3>
+                    <p class="text-white/60 leading-relaxed text-base">To become the most trusted and innovative company in Southeast Asia, driving sustainable growth and creating lasting value for our stakeholders and communities.</p>
+                </div>
+                <div class="reveal-right bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 md:p-10 hover:border-gold-400/30 transition-colors">
+                    <div class="w-14 h-14 rounded-xl bg-gold-400/15 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Our Mission</h3>
+                    <p class="text-white/60 leading-relaxed text-base">We deliver exceptional solutions through cutting-edge technology, skilled professionals, and unwavering commitment to quality. We empower businesses to achieve their full potential.</p>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-px gold-line"></div>
+    </section>
+
+    <!-- ========== STATS SECTION ========== -->
+    <section class="py-16 md:py-20 bg-cream-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-6">
+                <div class="text-center reveal">
+                    <div class="text-3xl sm:text-4xl md:text-5xl font-bold text-burgundy-700 mb-2">16</div>
+                    <div class="text-sm text-burgundy-800/50 font-medium uppercase tracking-wider">Years Experience</div>
+                </div>
+                <div class="text-center reveal" style="transition-delay:0.1s">
+                    <div class="text-3xl sm:text-4xl md:text-5xl font-bold text-burgundy-700 mb-2">500</div>
+                    <div class="text-sm text-burgundy-800/50 font-medium uppercase tracking-wider">Projects Done</div>
+                </div>
+                <div class="text-center reveal" style="transition-delay:0.2s">
+                    <div class="text-3xl sm:text-4xl md:text-5xl font-bold text-burgundy-700 mb-2">200</div>
+                    <div class="text-sm text-burgundy-800/50 font-medium uppercase tracking-wider">Happy Clients</div>
+                </div>
+                <div class="text-center reveal" style="transition-delay:0.3s">
+                    <div class="text-3xl sm:text-4xl md:text-5xl font-bold text-burgundy-700 mb-2">150</div>
+                    <div class="text-sm text-burgundy-800/50 font-medium uppercase tracking-wider">Team Members</div>
+                </div>
+                <div class="text-center col-span-2 md:col-span-1 reveal" style="transition-delay:0.4s">
+                    <div class="text-3xl sm:text-4xl md:text-5xl font-bold text-burgundy-700 mb-2">25</div>
+                    <div class="text-sm text-burgundy-800/50 font-medium uppercase tracking-wider">Awards Won</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES SECTION ========== -->
+    <section id="services" class="py-20 md:py-28 warm-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="w-10 h-px bg-gold-400"></div>
+                    <span class="text-gold-500 text-sm font-semibold tracking-[0.15em] uppercase">What We Offer</span>
+                    <div class="w-10 h-px bg-gold-400"></div>
+                </div>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-burgundy-800 mb-5">Our Services</h2>
+                <p class="text-burgundy-800/60 text-base sm:text-lg leading-relaxed">We offer comprehensive solutions tailored to your business needs, from strategic consulting to full-scale project execution.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Service 1 -->
+                <div class="card-hover reveal bg-white rounded-2xl p-8 border border-burgundy-100/50 group" style="transition-delay:0.05s">
+                    <div class="w-14 h-14 rounded-xl bg-burgundy-700/10 flex items-center justify-center mb-6 group-hover:bg-burgundy-700 transition-colors">
+                        <svg class="w-7 h-7 text-burgundy-700 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-burgundy-800 mb-3">Strategic Consulting</h3>
+                    <p class="text-burgundy-800/55 leading-relaxed text-sm">Expert guidance to help you navigate complex business challenges, optimize operations, and unlock new growth opportunities with data-driven strategies.</p>
+                </div>
+                <!-- Service 2 -->
+                <div class="card-hover reveal bg-white rounded-2xl p-8 border border-burgundy-100/50 group" style="transition-delay:0.1s">
+                    <div class="w-14 h-14 rounded-xl bg-burgundy-700/10 flex items-center justify-center mb-6 group-hover:bg-burgundy-700 transition-colors">
+                        <svg class="w-7 h-7 text-burgundy-700 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-burgundy-800 mb-3">Technology Solutions</h3>
+                    <p class="text-burgundy-800/55 leading-relaxed text-sm">Custom software development, cloud infrastructure, and digital transformation services that modernize your business and boost operational efficiency.</p>
+                </div>
+                <!-- Service 3 -->
+                <div class="card-hover reveal bg-white rounded-2xl p-8 border border-burgundy-100/50 group" style="transition-delay:0.15s">
+                    <div class="w-14 h-14 rounded-xl bg-burgundy-700/10 flex items-center justify-center mb-6 group-hover:bg-burgundy-700 transition-colors">
+                        <svg class="w-7 h-7 text-burgundy-700 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-burgundy-800 mb-3">Project Management</h3>
+                    <p class="text-burgundy-800/55 leading-relaxed text-sm">End-to-end project management with proven methodologies ensuring on-time, on-budget delivery for projects of any scale and complexity.</p>
+                </div>
+                <!-- Service 4 -->
+                <div class="card-hover reveal bg-white rounded-2xl p-8 border border-burgundy-100/50 group" style="transition-delay:0.2s">
+                    <div class="w-14 h-14 rounded-xl bg-burgundy-700/10 flex items-center justify-center mb-6 group-hover:bg-burgundy-700 transition-colors">
+                        <svg class="w-7 h-7 text-burgundy-700 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-burgundy-800 mb-3">Quality Assurance</h3>
+                    <p class="text-burgundy-800/55 leading-relaxed text-sm">Rigorous quality control processes and ISO-certified standards that guarantee excellence in every deliverable and exceed client expectations.</p>
+                </div>
+                <!-- Service 5 -->
+                <div class="card-hover reveal bg-white rounded-2xl p-8 border border-burgundy-100/50 group" style="transition-delay:0.25s">
+                    <div class="w-14 h-14 rounded-xl bg-burgundy-700/10 flex items-center justify-center mb-6 group-hover:bg-burgundy-700 transition-colors">
+                        <svg class="w-7 h-7 text-burgundy-700 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-burgundy-800 mb-3">Business Development</h3>
+                    <p class="text-burgundy-800/55 leading-relaxed text-sm">Market research, partnership development, and expansion strategies that help you identify and capitalize on emerging opportunities.</p>
+                </div>
+                <!-- Service 6 -->
+                <div class="card-hover reveal bg-white rounded-2xl p-8 border border-burgundy-100/50 group" style="transition-delay:0.3s">
+                    <div class="w-14 h-14 rounded-xl bg-burgundy-700/10 flex items-center justify-center mb-6 group-hover:bg-burgundy-700 transition-colors">
+                        <svg class="w-7 h-7 text-burgundy-700 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M18.75 4.236c.982.143 1.954.317 2.916.52A6.003 6.003 0 0016.27 9.728M18.75 4.236V4.5c0 2.108-.966 3.99-2.48 5.228m0 0a6.003 6.003 0 01-5.54 0"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-burgundy-800 mb-3">Training & Development</h3>
+                    <p class="text-burgundy-800/55 leading-relaxed text-sm">Comprehensive training programs designed to upskill your workforce, improve productivity, and build a culture of continuous improvement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PORTFOLIO SECTION ========== -->
+    <section id="portfolio" class="py-20 md:py-28 bg-cream-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="w-10 h-px bg-gold-400"></div>
+                    <span class="text-gold-500 text-sm font-semibold tracking-[0.15em] uppercase">Our Work</span>
+                    <div class="w-10 h-px bg-gold-400"></div>
+                </div>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-burgundy-800 mb-5">Featured Projects</h2>
+                <p class="text-burgundy-800/60 text-base sm:text-lg leading-relaxed">A showcase of our most impactful projects that demonstrate our expertise and commitment to delivering exceptional results.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="card-hover reveal group rounded-2xl overflow-hidden bg-white shadow-sm" style="transition-delay:0.05s">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="project-smartcity.jpg" alt="Jakarta Smart City Platform" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-burgundy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 bg-gold-400 text-burgundy-900 text-xs font-semibold rounded-full">Technology</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-burgundy-800 mb-2 group-hover:text-burgundy-600 transition-colors">Jakarta Smart City Platform</h3>
+                        <p class="text-burgundy-800/55 text-sm leading-relaxed">Developed an integrated smart city management platform serving 10 million residents with real-time data analytics and IoT connectivity.</p>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="card-hover reveal group rounded-2xl overflow-hidden bg-white shadow-sm" style="transition-delay:0.15s">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="project-greentower.jpg" alt="Green Tower Office Complex" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-burgundy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 bg-gold-400 text-burgundy-900 text-xs font-semibold rounded-full">Construction</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-burgundy-800 mb-2 group-hover:text-burgundy-600 transition-colors">Green Tower Office Complex</h3>
+                        <p class="text-burgundy-800/55 text-sm leading-relaxed">A 32-story LEED-certified office complex featuring sustainable design, smart building systems, and premium workspace for 5,000+ professionals.</p>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="card-hover reveal group rounded-2xl overflow-hidden bg-white shadow-sm md:col-span-2 lg:col-span-1" style="transition-delay:0.25s">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="project-fintech.jpg" alt="FinTech Payment Gateway" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-burgundy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 bg-gold-400 text-burgundy-900 text-xs font-semibold rounded-full">Financial Technology</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-burgundy-800 mb-2 group-hover:text-burgundy-600 transition-colors">FinTech Payment Gateway</h3>
+                        <p class="text-burgundy-800/55 text-sm leading-relaxed">Built a secure, scalable payment gateway processing 1M+ transactions daily across 5 countries with 99.99% uptime guarantee.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CLIENTS SECTION ========== -->
+    <section id="clients" class="py-20 md:py-24 warm-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 reveal">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="w-10 h-px bg-gold-400"></div>
+                    <span class="text-gold-500 text-sm font-semibold tracking-[0.15em] uppercase">Trusted Partners</span>
+                    <div class="w-10 h-px bg-gold-400"></div>
+                </div>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-burgundy-800">Our Valued Clients</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <div class="reveal card-hover bg-white rounded-xl p-6 flex items-center justify-center min-h-[100px] border border-burgundy-100/30" style="transition-delay:0.05s">
+                    <span class="text-burgundy-800/70 font-semibold text-center text-sm">Pertamina</span>
+                </div>
+                <div class="reveal card-hover bg-white rounded-xl p-6 flex items-center justify-center min-h-[100px] border border-burgundy-100/30" style="transition-delay:0.1s">
+                    <span class="text-burgundy-800/70 font-semibold text-center text-sm">Bank Mandiri</span>
+                </div>
+                <div class="reveal card-hover bg-white rounded-xl p-6 flex items-center justify-center min-h-[100px] border border-burgundy-100/30" style="transition-delay:0.15s">
+                    <span class="text-burgundy-800/70 font-semibold text-center text-sm">Telkom Indonesia</span>
+                </div>
+                <div class="reveal card-hover bg-white rounded-xl p-6 flex items-center justify-center min-h-[100px] border border-burgundy-100/30" style="transition-delay:0.2s">
+                    <span class="text-burgundy-800/70 font-semibold text-center text-sm">Astra International</span>
+                </div>
+                <div class="reveal card-hover bg-white rounded-xl p-6 flex items-center justify-center min-h-[100px] border border-burgundy-100/30" style="transition-delay:0.25s">
+                    <span class="text-burgundy-800/70 font-semibold text-center text-sm">Garuda Indonesia</span>
+                </div>
+                <div class="reveal card-hover bg-white rounded-xl p-6 flex items-center justify-center min-h-[100px] border border-burgundy-100/30" style="transition-delay:0.3s">
+                    <span class="text-burgundy-800/70 font-semibold text-center text-sm">PLN</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIAL SECTION ========== -->
+    <section id="testimonial" class="py-20 md:py-28 bg-burgundy-800 relative overflow-hidden">
+        <div class="absolute inset-0 pattern-dots opacity-[0.03]"></div>
+        <div class="absolute top-0 left-0 w-full h-px gold-line"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center reveal">
+                <div class="flex items-center justify-center gap-3 mb-10">
+                    <div class="w-10 h-px bg-gold-400"></div>
+                    <span class="text-gold-400 text-sm font-semibold tracking-[0.15em] uppercase">Testimonial</span>
+                    <div class="w-10 h-px bg-gold-400"></div>
+                </div>
+                <div class="relative">
+                    <span class="quote-mark text-8xl sm:text-9xl text-gold-400/15 absolute -top-10 left-1/2 -translate-x-1/2 select-none leading-none">&ldquo;</span>
+                    <blockquote class="text-xl sm:text-2xl md:text-3xl text-white/90 font-light leading-relaxed italic mb-10 relative z-10 px-4">
+                        Nusantara Global transformed our digital infrastructure completely. Their team's expertise and dedication exceeded our expectations. The project was delivered on time and the results have been outstanding.
+                    </blockquote>
+                </div>
+                <div class="flex items-center justify-center gap-4">
+                    <div class="w-14 h-14 rounded-full bg-gold-400 flex items-center justify-center text-burgundy-900 font-bold text-lg">
+                        AW
+                    </div>
+                    <div class="text-left">
+                        <div class="text-white font-semibold text-base">Ahmad Wijaya</div>
+                        <div class="text-white/50 text-sm">CTO, Telkom Indonesia</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-px gold-line"></div>
+    </section>
+
+    <!-- ========== CONTACT SECTION ========== -->
+    <section id="contact" class="py-20 md:py-28 warm-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+                <div class="reveal-left">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-px bg-gold-400"></div>
+                        <span class="text-gold-500 text-sm font-semibold tracking-[0.15em] uppercase">Get in Touch</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-burgundy-800 mb-5 leading-tight">Let's Create Something Extraordinary</h2>
+                    <p class="text-burgundy-800/60 text-base sm:text-lg leading-relaxed mb-10">Ready to start your next project? Get in touch with our team and let's discuss how we can help you achieve your goals.</p>
+                    <div class="space-y-6">
+                        <!-- Address -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-burgundy-700/10 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-burgundy-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-burgundy-800 mb-1">Address</h4>
+                                <p class="text-burgundy-800/55 text-sm">Menara Sudirman, 15th Floor, Jl. Jend. Sudirman Kav. 60, Jakarta 12190, Indonesia</p>
+                            </div>
+                        </div>
+                        <!-- Phone -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-burgundy-700/10 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-burgundy-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-burgundy-800 mb-1">Phone</h4>
+                                <p class="text-burgundy-800/55 text-sm">+62 21 5555 8888</p>
+                            </div>
+                        </div>
+                        <!-- Email -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-burgundy-700/10 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-burgundy-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-burgundy-800 mb-1">Email</h4>
+                                <p class="text-burgundy-800/55 text-sm">info@nusantaraglobal.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Social Links -->
+                    <div class="mt-10 flex items-center gap-4">
+                        <span class="text-sm text-burgundy-800/50 font-medium">Follow Us:</span>
+                        <a href="https://facebook.com/nusantaraglobal" target="_blank" class="w-10 h-10 rounded-full bg-burgundy-700/10 flex items-center justify-center hover:bg-burgundy-700 hover:text-white text-burgundy-700 transition-all">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="https://twitter.com/nusantaraglobal" target="_blank" class="w-10 h-10 rounded-full bg-burgundy-700/10 flex items-center justify-center hover:bg-burgundy-700 hover:text-white text-burgundy-700 transition-all">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="https://linkedin.com/company/nusantaraglobal" target="_blank" class="w-10 h-10 rounded-full bg-burgundy-700/10 flex items-center justify-center hover:bg-burgundy-700 hover:text-white text-burgundy-700 transition-all">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </a>
+                        <a href="https://instagram.com/nusantaraglobal" target="_blank" class="w-10 h-10 rounded-full bg-burgundy-700/10 flex items-center justify-center hover:bg-burgundy-700 hover:text-white text-burgundy-700 transition-all">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <!-- Contact Form Visual -->
+                <div class="reveal-right">
+                    <div class="bg-burgundy-800 rounded-2xl p-8 md:p-10 relative overflow-hidden">
+                        <div class="absolute inset-0 pattern-dots opacity-[0.04]"></div>
+                        <div class="relative z-10">
+                            <h3 class="text-2xl font-bold text-white mb-2">Send Us a Message</h3>
+                            <p class="text-white/50 text-sm mb-8">We'd love to hear from you</p>
+                            <form class="space-y-5">
+                                <div>
+                                    <input type="text" placeholder="Your Name" class="w-full px-5 py-3.5 bg-white/10 border border-white/10 rounded-xl text-white placeholder-white/40 text-sm focus:outline-none focus:border-gold-400/50 transition-colors">
+                                </div>
+                                <div>
+                                    <input type="email" placeholder="Your Email" class="w-full px-5 py-3.5 bg-white/10 border border-white/10 rounded-xl text-white placeholder-white/40 text-sm focus:outline-none focus:border-gold-400/50 transition-colors">
+                                </div>
+                                <div>
+                                    <input type="text" placeholder="Subject" class="w-full px-5 py-3.5 bg-white/10 border border-white/10 rounded-xl text-white placeholder-white/40 text-sm focus:outline-none focus:border-gold-400/50 transition-colors">
+                                </div>
+                                <div>
+                                    <textarea rows="4" placeholder="Your Message" class="w-full px-5 py-3.5 bg-white/10 border border-white/10 rounded-xl text-white placeholder-white/40 text-sm focus:outline-none focus:border-gold-400/50 transition-colors resize-none"></textarea>
+                                </div>
+                                <button type="submit" class="w-full py-3.5 bg-gold-400 text-burgundy-900 rounded-xl font-semibold hover:bg-gold-300 transition-colors text-sm">
+                                    Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-burgundy-900 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-full bg-gold-400 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-burgundy-900" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        </div>
+                        <span class="text-xl font-bold text-white">Nusantara Global</span>
+                    </div>
+                    <p class="text-white/40 text-sm leading-relaxed max-w-md mb-6">Nusantara Global is a leading multi-sector company delivering innovative solutions in technology, construction, and consulting across Southeast Asia since 2008.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="https://facebook.com/nusantaraglobal" target="_blank" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold-400 hover:text-burgundy-900 text-white/60 transition-all">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="https://twitter.com/nusantaraglobal" target="_blank" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold-400 hover:text-burgundy-900 text-white/60 transition-all">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="https://linkedin.com/company/nusantaraglobal" target="_blank" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold-400 hover:text-burgundy-900 text-white/60 transition-all">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </a>
+                        <a href="https://instagram.com/nusantaraglobal" target="_blank" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold-400 hover:text-burgundy-900 text-white/60 transition-all">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-semibold mb-5 text-sm uppercase tracking-wider">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="text-white/40 hover:text-gold-400 text-sm transition-colors">About Us</a></li>
+                        <li><a href="#services" class="text-white/40 hover:text-gold-400 text-sm transition-colors">Services</a></li>
+                        <li><a href="#portfolio" class="text-white/40 hover:text-gold-400 text-sm transition-colors">Portfolio</a></li>
+                        <li><a href="#testimonial" class="text-white/40 hover:text-gold-400 text-sm transition-colors">Testimonial</a></li>
+                        <li><a href="#contact" class="text-white/40 hover:text-gold-400 text-sm transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white font-semibold mb-5 text-sm uppercase tracking-wider">Contact Info</h4>
+                    <ul class="space-y-3">
+                        <li class="text-white/40 text-sm">Menara Sudirman, 15th Floor, Jl. Jend. Sudirman Kav. 60, Jakarta 12190, Indonesia</li>
+                        <li class="text-white/40 text-sm">+62 21 5555 8888</li>
+                        <li class="text-white/40 text-sm">info@nusantaraglobal.com</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Bottom Bar -->
+            <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-white/30 text-sm">&copy; 2025 Nusantara Global. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-white/30 hover:text-gold-400 text-xs transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-white/30 hover:text-gold-400 text-xs transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const bar1 = document.getElementById('bar1');
+        const bar2 = document.getElementById('bar2');
+        const bar3 = document.getElementById('bar3');
+        let menuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('hidden');
+            if (menuOpen) {
+                bar1.style.transform = 'rotate(45deg) translate(4px, 4px)';
+                bar2.style.opacity = '0';
+                bar3.style.transform = 'rotate(-45deg) translate(4px, -4px)';
+                bar3.style.width = '1.5rem';
+            } else {
+                bar1.style.transform = '';
+                bar2.style.opacity = '1';
+                bar3.style.transform = '';
+                bar3.style.width = '1rem';
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                mobileMenu.classList.add('hidden');
+                bar1.style.transform = '';
+                bar2.style.opacity = '1';
+                bar3.style.transform = '';
+                bar3.style.width = '1rem';
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Scroll Reveal with IntersectionObserver
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

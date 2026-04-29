@@ -1,0 +1,91 @@
+{
+  "company_name": "Nusantara Global",
+  "company_tagline": "Building the future with innovation, integrity, and excellence across Southeast Asia.",
+  "company_tagline_short": "Innovation Meets Excellence",
+  "company_description_short": "We are a leading multi-sector company delivering world-class solutions in technology, construction, and consulting since 2008.",
+  "company_established_year": "2008",
+  "company_vision": "To become the most trusted and innovative company in Southeast Asia, driving sustainable growth and creating lasting value for our stakeholders and communities.",
+  "company_mission": "We deliver exceptional solutions through cutting-edge technology, skilled professionals, and unwavering commitment to quality. We empower businesses to achieve their full potential.",
+
+  "about_heading": "A Legacy of Excellence & Innovation",
+  "about_description": "Founded in 2008, Nusantara Global has grown from a small consulting firm into a multi-sector powerhouse serving clients across Southeast Asia. Our commitment to quality and innovation has earned us the trust of over 200 companies worldwide.",
+  "about_description_2": "With a team of 150+ dedicated professionals, we combine deep industry expertise with cutting-edge technology to deliver solutions that drive real business results. Our track record speaks for itself — 500+ successful projects and counting.",
+  "about_image": "company-office.jpg",
+  "hero_image": "hero-banner.jpg",
+
+  "stat_years": "16",
+  "stat_projects": "500",
+  "stat_clients": "200",
+  "stat_employees": "150",
+  "stat_awards": "25",
+
+  "services_description": "We offer comprehensive solutions tailored to your business needs, from strategic consulting to full-scale project execution.",
+
+  "service_1_title": "Strategic Consulting",
+  "service_1_description": "Expert guidance to help you navigate complex business challenges, optimize operations, and unlock new growth opportunities with data-driven strategies.",
+
+  "service_2_title": "Technology Solutions",
+  "service_2_description": "Custom software development, cloud infrastructure, and digital transformation services that modernize your business and boost operational efficiency.",
+
+  "service_3_title": "Project Management",
+  "service_3_description": "End-to-end project management with proven methodologies ensuring on-time, on-budget delivery for projects of any scale and complexity.",
+
+  "service_4_title": "Quality Assurance",
+  "service_4_description": "Rigorous quality control processes and ISO-certified standards that guarantee excellence in every deliverable and exceed client expectations.",
+
+  "service_5_title": "Business Development",
+  "service_5_description": "Market research, partnership development, and expansion strategies that help you identify and capitalize on emerging opportunities.",
+
+  "service_6_title": "Training & Development",
+  "service_6_description": "Comprehensive training programs designed to upskill your workforce, improve productivity, and build a culture of continuous improvement.",
+
+  "portfolio_description": "A showcase of our most impactful projects that demonstrate our expertise and commitment to delivering exceptional results.",
+
+  "project_1_title": "Jakarta Smart City Platform",
+  "project_1_category": "Technology",
+  "project_1_description": "Developed an integrated smart city management platform serving 10 million residents with real-time data analytics and IoT connectivity.",
+  "project_1_image": "project-smartcity.jpg",
+
+  "project_2_title": "Green Tower Office Complex",
+  "project_2_category": "Construction",
+  "project_2_description": "A 32-story LEED-certified office complex featuring sustainable design, smart building systems, and premium workspace for 5,000+ professionals.",
+  "project_2_image": "project-greentower.jpg",
+
+  "project_3_title": "FinTech Payment Gateway",
+  "project_3_category": "Financial Technology",
+  "project_3_description": "Built a secure, scalable payment gateway processing 1M+ transactions daily across 5 countries with 99.99% uptime guarantee.",
+  "project_3_image": "project-fintech.jpg",
+
+  "project_4_title": "National Highway Expansion",
+  "project_4_category": "Infrastructure",
+  "project_4_description": "Managed the expansion of 120km national highway connecting three major cities, completed 2 months ahead of schedule.",
+  "project_4_image": "project-highway.jpg",
+
+  "clients_description": "We are proud to partner with leading organizations across various industries, delivering solutions that drive their success.",
+
+  "client_1_name": "Pertamina",
+  "client_2_name": "Bank Mandiri",
+  "client_3_name": "Telkom Indonesia",
+  "client_4_name": "Astra International",
+  "client_5_name": "Garuda Indonesia",
+  "client_6_name": "PLN",
+
+  "testimonial_text": "Nusantara Global transformed our digital infrastructure completely. Their team's expertise and dedication exceeded our expectations. The project was delivered on time and the results have been outstanding.",
+  "testimonial_author": "Ahmad Wijaya",
+  "testimonial_author_initial": "AW",
+  "testimonial_position": "CTO, Telkom Indonesia",
+
+  "contact_description": "Ready to start your next project? Get in touch with our team and let's discuss how we can help you achieve your goals.",
+  "contact_address": "Menara Sudirman, 15th Floor, Jl. Jend. Sudirman Kav. 60, Jakarta 12190, Indonesia",
+  "contact_phone": "+62 21 5555 8888",
+  "contact_email": "info@nusantaraglobal.com",
+
+  "social_facebook": "https://facebook.com/nusantaraglobal",
+  "social_twitter": "https://twitter.com/nusantaraglobal",
+  "social_linkedin": "https://linkedin.com/company/nusantaraglobal",
+  "social_instagram": "https://instagram.com/nusantaraglobal",
+
+  "footer_description": "Nusantara Global is a leading multi-sector company delivering innovative solutions in technology, construction, and consulting across Southeast Asia since 2008.",
+
+  "current_year": "2025"
+}

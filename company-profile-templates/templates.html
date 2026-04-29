@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Templates — OpenWeb</title>
+  <meta name="description" content="Pilih dari 10+ template company profile profesional. Semua responsive, cepat, dan siap pakai." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { 
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            'surface': '#09090b',
+            'surface-card': '#111113',
+            'surface-elevated': '#18181b',
+            'surface-border': '#27272a',
+            'brand': '#f54e00',
+            'brand-hover': '#ff6a2a',
+            'text-primary': '#fafafa',
+            'text-secondary': '#a1a1aa',
+            'text-muted': '#71717a',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #09090b; color: #fafafa; }
+
+    .section-heading { letter-spacing: -0.025em; line-height: 1.15; }
+
+    .card-dark {
+      background: #111113;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.3s ease;
+    }
+    .card-dark:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-primary {
+      background-color: #f54e00;
+      color: white;
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover {
+      background-color: #ff6a2a;
+      box-shadow: 0 8px 30px rgba(245, 78, 0, 0.3);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: #a1a1aa;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.2s ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fafafa;
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: all 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    
+    .preview-frame-container { 
+      aspect-ratio: 16 / 10;
+      position: relative; 
+      overflow: hidden; 
+      border-radius: 8px; 
+      margin-bottom: 1rem; 
+      background: #18181b; 
+      border: 1px solid rgba(255, 255, 255, 0.04); 
+    }
+    .preview-frame-container iframe { 
+      position: absolute; 
+      top: 0; left: 0; 
+      width: 1440px; height: 900px; 
+      transform-origin: top left;
+      transform: scale(0.35);
+      border: 0; 
+      pointer-events: none; 
+    }
+
+    /* Mobile menu */
+    .mobile-menu { display: none; }
+    .mobile-menu.open { display: flex; }
+  </style>
+</head>
+
+<body class="antialiased min-h-screen font-sans">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="fixed top-0 w-full z-[100] bg-surface/90 backdrop-blur-lg border-b border-white/[0.04]">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center space-x-2.5">
+        <div class="w-7 h-7 bg-brand rounded-lg flex items-center justify-center font-bold text-white text-xs">O</div>
+        <span class="text-lg font-bold tracking-tight text-text-primary">Open<span class="text-brand">Web</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="templates.html" class="text-sm font-medium text-text-primary transition-colors">Templates</a>
+        <a href="index.html#cara-kerja" class="text-sm font-medium text-text-muted hover:text-text-primary transition-colors">Cara Kerja</a>
+        <a href="index.html#harga" class="text-sm font-medium text-text-muted hover:text-text-primary transition-colors">Harga</a>
+      </div>
+
+      <div class="hidden md:flex items-center space-x-3">
+        <a href="create.html" class="btn-primary px-5 py-2 rounded-full text-xs font-bold">Buat Sekarang</a>
+      </div>
+
+      <button onclick="document.getElementById('mobileMenu').classList.toggle('open')" class="md:hidden text-text-primary">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu flex-col bg-surface border-t border-white/[0.04] px-6 py-4 space-y-3 md:hidden">
+      <a href="templates.html" class="text-sm font-medium text-text-primary transition-colors py-2">Templates</a>
+      <a href="index.html#cara-kerja" class="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors py-2">Cara Kerja</a>
+      <a href="index.html#harga" class="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors py-2">Harga</a>
+      <a href="create.html" class="btn-primary px-5 py-3 rounded-full text-sm font-bold text-center">Buat Sekarang</a>
+    </div>
+  </nav>
+
+  <!-- ==================== HEADER ==================== -->
+  <section class="pt-28 pb-14 text-center">
+    <div class="max-w-3xl mx-auto px-6">
+      <p class="text-brand text-xs font-bold uppercase tracking-[0.2em] mb-3 font-mono reveal">Template Gallery</p>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-text-primary section-heading mb-4 reveal">Pilih Template untuk Bisnis Kamu</h1>
+      <p class="text-text-secondary max-w-xl mx-auto reveal">Klik template untuk lihat preview full. Semua template responsive, cepat, dan siap pakai untuk berbagai industri.</p>
+    </div>
+  </section>
+
+  <!-- ==================== TEMPLATE GRID ==================== -->
+  <section class="pb-20 sm:pb-28">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- 1. Corporate -->
+        <a href="./output/template-1-corporate-output.html" class="card-dark p-5 rounded-xl block reveal">
+          <div class="preview-frame-container"><iframe src="./output/template-1-corporate-output.html" loading="lazy"></iframe></div>
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-sm text-text-primary mb-0.5">Corporate Elite</h3>
+              <p class="text-text-muted text-[10px] font-mono uppercase tracking-wider">Formal / Perusahaan</p>
+            </div>
+            <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+        </a>
+
+        <!-- 2. Construction -->
+        <a href="./output/template-2-construction-output.html" class="card-dark p-5 rounded-xl block reveal">
+          <div class="preview-frame-container"><iframe src="./output/template-2-construction-output.html" loading="lazy"></iframe></div>
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-sm text-text-primary mb-0.5">Industrial Bold</h3>
+              <p class="text-text-muted text-[10px] font-mono uppercase tracking-wider">Konstruksi / Industri</p>
+            </div>
+            <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+        </a>
+
+        <!-- 3. Startup -->
+        <a href="./output/template-3-startup-output.html" class="card-dark p-5 rounded-xl block reveal">
+          <div class="preview-frame-container"><iframe src="./output/template-3-startup-output.html" loading="lazy"></iframe></div>
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-sm text-text-primary mb-0.5">Startup Neo</h3>
+              <p class="text-text-muted text-[10px] font-mono uppercase tracking-wider">Modern / Startup</p>
+            </div>
+            <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+        </a>
+
+        <!-- 4. Creative -->
+        <a href="./output/template-4-creative-output.html" class="card-dark p-5 rounded-xl block reveal">
+          <div class="preview-frame-container"><iframe src="./output/template-4-creative-output.html" loading="lazy"></iframe></div>
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-sm text-text-primary mb-0.5">Creative Flow</h3>
+              <p class="text-text-muted text-[10px] font-mono uppercase tracking-wider">Agency / Kreatif</p>
+            </div>
+            <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+        </a>
+
+        <!-- 5. Minimalist -->
+        <a href="./output/template-5-minimalist-output.html" class="card-dark p-5 rounded-xl block reveal">
+          <div class="preview-frame-container"><iframe src="./output/template-5-minimalist-output.html" loading="lazy"></iframe></div>
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-sm text-text-primary mb-0.5">Essential Mono</h3>
+              <p class="text-text-muted text-[10px] font-mono uppercase tracking-wider">Minimal / Luxury</p>
+            </div>
+            <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+        </a>
+
+        <!-- 6. Healthcare -->
+        <a href="./output/template-6-healthcare-output.html" class="card-dark p-5 rounded-xl block reveal">
+          <div class="preview-frame-container"><iframe src="./output/template-6-healthcare-output.html" loading="lazy"></iframe></div>
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-sm text-text-primary mb-0.5">Medic Care</h3>
+              <p class="text-text-muted text-[10px] font-mono uppercase tracking-wider">Kesehatan / Klinik</p>
+            </div>
+            <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+        </a>
+
+        <!-- 7. Restaurant -->
+        <a href="./output/template-7-restaurant-output.html" class="card-dark p-5 rounded-xl block reveal">
+          <div class="preview-frame-container"><iframe src="./output/template-7-restaurant-output.html" loading="lazy"></iframe></div>
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-sm text-text-primary mb-0.5">Gastro Delight</h3>
+              <p class="text-text-muted text-[10px] font-mono uppercase tracking-wider">Restoran / Kuliner</p>
+            </div>
+            <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+        </a>
+
+        <!-- 8. Education -->
+        <a href="./output/template-8-education-output.html" class="card-dark p-5 rounded-xl block reveal">
+          <div class="preview-frame-container"><iframe src="./output/template-8-education-output.html" loading="lazy"></iframe></div>
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-sm text-text-primary mb-0.5">Academia Pro</h3>
+              <p class="text-text-muted text-[10px] font-mono uppercase tracking-wider">Pendidikan / Kursus</p>
+            </div>
+            <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+        </a>
+
+        <!-- 9. Real Estate -->
+        <a href="./output/template-9-realestate-output.html" class="card-dark p-5 rounded-xl block reveal">
+          <div class="preview-frame-container"><iframe src="./output/template-9-realestate-output.html" loading="lazy"></iframe></div>
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-sm text-text-primary mb-0.5">Domus Prestige</h3>
+              <p class="text-text-muted text-[10px] font-mono uppercase tracking-wider">Properti / Real Estate</p>
+            </div>
+            <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+        </a>
+
+        <!-- 10. Technology -->
+        <a href="./output/template-10-technology-output.html" class="card-dark p-5 rounded-xl block reveal">
+          <div class="preview-frame-container"><iframe src="./output/template-10-technology-output.html" loading="lazy"></iframe></div>
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-sm text-text-primary mb-0.5">Cyber Tech</h3>
+              <p class="text-text-muted text-[10px] font-mono uppercase tracking-wider">IT / Teknologi</p>
+            </div>
+            <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-10 border-t border-surface-border">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center space-x-2">
+        <div class="w-6 h-6 bg-brand rounded-md flex items-center justify-center font-bold text-white text-[10px]">O</div>
+        <span class="text-sm font-bold text-text-primary">Open<span class="text-brand">Web</span></span>
+      </a>
+      <p class="text-xs text-text-muted">&copy; 2025 OpenWeb. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Close mobile menu on link click
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.remove('open');
+      });
+    });
+
+    // Scale iframes to fit container
+    function scaleIframes() {
+      document.querySelectorAll('.preview-frame-container').forEach(container => {
+        const iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        const scale = container.offsetWidth / 1440;
+        iframe.style.transform = `scale(${scale})`;
+      });
+    }
+    window.addEventListener('load', scaleIframes);
+    window.addEventListener('resize', scaleIframes);
+  </script>
+</body>
+
+</html>

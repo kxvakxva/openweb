@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview — OpenWeb</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: '#f54e00',
+            'brand-hover': '#ff6a2a',
+            surface: '#09090b',
+            'surface-card': '#111113',
+            'surface-elevated': '#18181b',
+            'surface-border': '#27272a',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .gradient-text {
+      background: linear-gradient(135deg, #f54e00, #ff6a2a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .glass { background: rgba(9,9,11,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    #rendered-content { min-height: 100vh; }
+    .toolbar-hidden { transform: translateY(-100%); }
+    @keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+    .toolbar-show { animation: slideDown 0.3s ease-out; }
+  </style>
+</head>
+<body class="bg-surface font-sans">
+
+  <!-- FLOATING TOOLBAR -->
+  <div id="toolbar" class="fixed top-0 left-0 right-0 z-[9999] glass border-b border-white/10 toolbar-show">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between">
+      <!-- Left: Brand -->
+      <div class="flex items-center space-x-3">
+        <a href="index.html" class="flex items-center space-x-1.5">
+          <div class="w-6 h-6 bg-brand rounded-md flex items-center justify-center font-bold text-white text-[10px]">O</div>
+          <span class="text-white text-sm font-bold hidden sm:inline italic">Open<span class="text-brand">Web</span></span>
+        </a>
+        <div class="hidden sm:block h-5 w-px bg-white/10"></div>
+        <span class="text-gray-400 text-xs hidden sm:inline">Preview Mode</span>
+      </div>
+
+      <!-- Center: Company name -->
+      <div class="text-white text-sm font-semibold truncate max-w-[200px] sm:max-w-none" id="toolbarTitle">Loading...</div>
+
+      <!-- Right: Actions -->
+      <div class="flex items-center space-x-2">
+        <!-- Edit -->
+        <a id="editLink" href="create.html?step=2" class="flex items-center space-x-1.5 text-gray-400 hover:text-white text-xs px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/20 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          <span class="hidden sm:inline">Edit</span>
+        </a>
+
+        <!-- Copy Link -->
+        <button onclick="copyLink()" class="flex items-center space-x-1.5 text-gray-400 hover:text-white text-xs px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/20 transition" id="copyBtn">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          <span class="hidden sm:inline">Copy Link</span>
+        </button>
+
+        <!-- Download HTML -->
+        <button onclick="downloadHTML()" class="flex items-center space-x-1.5 text-white text-xs px-3 py-1.5 rounded-lg bg-brand hover:bg-brand-hover transition font-semibold">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span class="hidden sm:inline">Download</span>
+        </button>
+
+        <!-- More options -->
+        <div class="relative">
+          <button onclick="document.getElementById('moreMenu').classList.toggle('hidden')" class="flex items-center text-gray-400 hover:text-white text-xs px-2 py-1.5 rounded-lg border border-white/10 hover:border-white/20 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01"/></svg>
+          </button>
+          <div id="moreMenu" class="hidden absolute right-0 top-full mt-2 w-48 glass border border-white/10 rounded-xl overflow-hidden shadow-2xl">
+            <button onclick="downloadHTML()" class="w-full text-left px-4 py-3 text-sm text-gray-300 hover:bg-white/5 flex items-center space-x-2">
+              <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+              <span>Download HTML</span>
+            </button>
+            <button onclick="requestPDF()" class="w-full text-left px-4 py-3 text-sm text-gray-300 hover:bg-white/5 flex items-center space-x-2 border-t border-white/5">
+              <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              <span>Download PDF</span>
+            </button>
+            <button onclick="requestPPTX()" class="w-full text-left px-4 py-3 text-sm text-gray-300 hover:bg-white/5 flex items-center space-x-2 border-t border-white/5">
+              <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 13v-1m4 1v-3m4 3V8M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+              <span>Download PowerPoint</span>
+            </button>
+            <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20order%20company%20profile" target="_blank" class="w-full text-left px-4 py-3 text-sm text-gray-300 hover:bg-white/5 flex items-center space-x-2 border-t border-white/5">
+              <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              <span>Order via WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hide toolbar -->
+        <button onclick="toggleToolbar()" class="text-gray-500 hover:text-white transition ml-1" title="Sembunyikan toolbar">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOW TOOLBAR BUTTON (when hidden) -->
+  <button id="showToolbarBtn" onclick="toggleToolbar()" class="hidden fixed top-4 right-4 z-[9999] glass border border-white/10 text-white px-3 py-2 rounded-full shadow-xl hover:bg-white/10 transition text-xs font-semibold flex items-center space-x-1.5">
+    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    <span>OpenWeb</span>
+  </button>
+
+  <!-- RENDERED CONTENT -->
+  <div id="rendered-content" style="padding-top: 44px;"></div>
+
+  <!-- LOADING STATE -->
+  <div id="loadingState" class="fixed inset-0 bg-surface flex items-center justify-center z-[99999]">
+    <div class="text-center">
+      <div class="w-12 h-12 mx-auto mb-4 border-2 border-brand border-t-transparent rounded-full animate-spin"></div>
+      <p class="text-white font-semibold">Generating your profile...</p>
+      <p class="text-gray-500 text-sm mt-1">Mohon tunggu sebentar</p>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[99999] glass border border-green-500/30 text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-2">
+    <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+    <span id="toastMsg">Copied!</span>
+  </div>
+
+  <script src="templates-data.js"></script>
+  <script>
+    const templateFileMap = {
+      corporate: 'template-1-corporate.html',
+      construction: 'template-2-construction.html',
+      startup: 'template-3-startup.html',
+      creative: 'template-4-creative.html',
+      minimalist: 'template-5-minimalist.html',
+      healthcare: 'template-6-healthcare.html',
+      restaurant: 'template-7-restaurant.html',
+      education: 'template-8-education.html',
+      realestate: 'template-9-realestate.html',
+      technology: 'template-10-technology.html',
+    };
+
+    let renderedHTML = '';
+    let companyData = {};
+
+    // ── Load & Render ──
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        // Read draft from localStorage
+        const raw = localStorage.getItem('openweb_draft_v2');
+        if (!raw) {
+          document.getElementById('loadingState').innerHTML = `
+            <div class="text-center">
+              <svg class="w-16 h-16 mx-auto mb-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <p class="text-white font-semibold mb-2">Belum ada data</p>
+              <p class="text-gray-500 text-sm mb-6">Isi data perusahaan dulu untuk generate preview.</p>
+              <a href="create.html" class="bg-brand hover:bg-brand-hover text-white font-bold px-6 py-3 rounded-full transition">Buat Company Profile</a>
+            </div>`;
+          return;
+        }
+
+        const draft = JSON.parse(raw);
+        companyData = draft.data || {};
+        const templateKey = draft.selectedTemplate || 'corporate';
+        const tplFile = templateFileMap[templateKey] || templateFileMap.corporate;
+
+        // Update toolbar title & edit link
+        document.getElementById('toolbarTitle').textContent = companyData.company_name || 'Preview';
+        document.getElementById('editLink').href = `create.html?template=${templateKey}&step=2`;
+
+        // Load template from embedded data
+        let html = TEMPLATES[templateKey];
+        if (!html) throw new Error('Template not found: ' + templateKey);
+
+        // Replace all placeholders
+        for (const [key, value] of Object.entries(companyData)) {
+          const regex = new RegExp(`\\{\\{\\s*${key}\\s*\\}\\}`, 'g');
+          html = html.replace(regex, value);
+        }
+        // Clean remaining placeholders
+        html = html.replace(/\{\{[\w\s]+\}\}/g, '');
+
+        renderedHTML = html;
+
+        // Extract body content and inject
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+
+        // Copy all styles/scripts from head
+        const head = doc.head;
+        const scripts = head.querySelectorAll('script');
+        const styles = head.querySelectorAll('style');
+
+        scripts.forEach(s => {
+          // Skip duplicate Tailwind CDN and config scripts
+          if (s.src && s.src.includes('tailwindcss')) return;
+          if (!s.src && s.textContent.includes('tailwind.config')) return;
+          const newScript = document.createElement('script');
+          if (s.src) { newScript.src = s.src; }
+          else { newScript.textContent = s.textContent; }
+          document.head.appendChild(newScript);
+        });
+        styles.forEach(s => {
+          const newStyle = document.createElement('style');
+          newStyle.textContent = s.textContent;
+          document.head.appendChild(newStyle);
+        });
+
+        // Inject body content
+        const container = document.getElementById('rendered-content');
+        container.innerHTML = doc.body.innerHTML;
+
+        // Copy body classes
+        if (doc.body.className) {
+          doc.body.className.split(' ').forEach(cls => {
+            if (cls.trim()) container.classList.add(cls.trim());
+          });
+        }
+
+        // Update page title
+        document.title = `${companyData.company_name || 'Preview'} — Company Profile`;
+
+        // Hide loading
+        setTimeout(() => {
+          document.getElementById('loadingState').style.opacity = '0';
+          setTimeout(() => document.getElementById('loadingState').style.display = 'none', 300);
+        }, 800);
+
+      } catch (err) {
+        console.error('Error rendering preview:', err);
+        document.getElementById('loadingState').innerHTML = `
+          <div class="text-center">
+            <p class="text-red-400 font-semibold mb-2">Error loading preview</p>
+            <p class="text-gray-500 text-sm mb-4">${err.message}</p>
+            <a href="create.html" class="bg-brand text-white font-bold px-6 py-3 rounded-full">Kembali ke Editor</a>
+          </div>`;
+      }
+    });
+
+    // ── Toolbar Toggle ──
+    function toggleToolbar() {
+      const toolbar = document.getElementById('toolbar');
+      const showBtn = document.getElementById('showToolbarBtn');
+      const content = document.getElementById('rendered-content');
+
+      if (toolbar.classList.contains('toolbar-hidden')) {
+        toolbar.classList.remove('toolbar-hidden');
+        toolbar.classList.add('toolbar-show');
+        showBtn.classList.add('hidden');
+        content.style.paddingTop = '44px';
+      } else {
+        toolbar.classList.add('toolbar-hidden');
+        toolbar.classList.remove('toolbar-show');
+        showBtn.classList.remove('hidden');
+        showBtn.style.display = 'flex';
+        content.style.paddingTop = '0';
+      }
+    }
+
+    // ── Copy Link ──
+    function copyLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        showToast('Link berhasil di-copy!');
+      });
+    }
+
+    // ── Download HTML ──
+    function downloadHTML() {
+      if (!renderedHTML) return;
+      // Remove toolbar from downloaded version
+      const blob = new Blob([renderedHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const slug = (companyData.company_name || 'company-profile').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      a.download = `${slug}-company-profile.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('HTML berhasil di-download!');
+      closeMenu();
+    }
+
+    // ── Request PDF/PPTX (monetisasi) ──
+    function requestPDF() {
+      const name = encodeURIComponent(companyData.company_name || 'Perusahaan');
+      window.open(`https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20order%20PDF%20company%20profile%20untuk%20${name}`, '_blank');
+      closeMenu();
+    }
+
+    function requestPPTX() {
+      const name = encodeURIComponent(companyData.company_name || 'Perusahaan');
+      window.open(`https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20order%20PowerPoint%20company%20profile%20untuk%20${name}`, '_blank');
+      closeMenu();
+    }
+
+    function closeMenu() {
+      document.getElementById('moreMenu').classList.add('hidden');
+    }
+
+    // Close menu on click outside
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('moreMenu');
+      if (!e.target.closest('.relative') && !menu.classList.contains('hidden')) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    // ── Toast ──
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2500);
+    }
+  </script>
+
+</body>
+</html>

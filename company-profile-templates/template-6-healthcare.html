@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{company_name}} — Company Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            teal: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+            slate: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              400: '#94a3b8',
+              500: '#64748b',
+              600: '#475569',
+              700: '#334155',
+              800: '#1e293b',
+              900: '#0f172a',
+            },
+            sky: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger children */
+    .reveal-stagger > .reveal:nth-child(1) { transition-delay: 0s; }
+    .reveal-stagger > .reveal:nth-child(2) { transition-delay: 0.1s; }
+    .reveal-stagger > .reveal:nth-child(3) { transition-delay: 0.2s; }
+    .reveal-stagger > .reveal:nth-child(4) { transition-delay: 0.3s; }
+    .reveal-stagger > .reveal:nth-child(5) { transition-delay: 0.4s; }
+    .reveal-stagger > .reveal:nth-child(6) { transition-delay: 0.5s; }
+
+    /* Mobile menu transition */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.4s ease;
+      opacity: 0;
+    }
+    .mobile-menu.is-open {
+      max-height: 400px;
+      opacity: 1;
+    }
+
+    /* Hamburger animation */
+    .hamburger-line {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .hamburger.is-active .hamburger-line:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .hamburger.is-active .hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.is-active .hamburger-line:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Service card hover */
+    .service-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -12px rgba(13, 148, 136, 0.15);
+    }
+
+    /* Custom selection */
+    ::selection {
+      background: #0d9488;
+      color: #fff;
+    }
+
+    /* Smooth scrollbar */
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: #99f6e4 transparent;
+    }
+
+    /* Pulse animation for hero cross */
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+    .pulse-soft {
+      animation: pulse-soft 3s ease-in-out infinite;
+    }
+
+    /* Image placeholder */
+    .img-placeholder {
+      background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 50%, #ccfbf1 100%);
+    }
+
+    /* Form focus */
+    input:focus, textarea:focus {
+      border-color: #0d9488 !important;
+      outline: none;
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-800 antialiased bg-white overflow-x-hidden">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       NAVIGATION — Clean, teal accent, backdrop-blur
+  ════════════════════════════════════════════════════════════════ -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[72px]">
+        <!-- Logo with medical cross -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 bg-teal-600 rounded-lg flex items-center justify-center group-hover:bg-teal-700 transition-colors">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+          </div>
+          <span class="text-slate-800 text-[16px] font-semibold tracking-tight">{{company_name}}</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#about" class="text-[14px] text-slate-500 hover:text-teal-600 transition-colors duration-300 font-medium">About</a>
+          <a href="#services" class="text-[14px] text-slate-500 hover:text-teal-600 transition-colors duration-300 font-medium">Services</a>
+          <a href="#portfolio" class="text-[14px] text-slate-500 hover:text-teal-600 transition-colors duration-300 font-medium">Portfolio</a>
+          <a href="#clients" class="text-[14px] text-slate-500 hover:text-teal-600 transition-colors duration-300 font-medium">Clients</a>
+          <a href="#contact" class="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white text-[14px] font-medium px-5 py-2.5 rounded-full transition-colors duration-300">
+            Contact Us
+          </a>
+        </div>
+
+        <!-- Hamburger -->
+        <button id="menuToggle" class="hamburger md:hidden relative w-7 h-7 flex flex-col items-center justify-center gap-[6px]" aria-label="Toggle menu">
+          <span class="hamburger-line block w-5 h-[2px] bg-slate-700 origin-center rounded-full"></span>
+          <span class="hamburger-line block w-5 h-[2px] bg-slate-700 origin-center rounded-full"></span>
+          <span class="hamburger-line block w-5 h-[2px] bg-slate-700 origin-center rounded-full"></span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="mobile-menu md:hidden">
+        <div class="pb-6 pt-2 flex flex-col gap-4 border-t border-slate-100">
+          <a href="#about" class="text-[15px] text-slate-600 hover:text-teal-600 transition-colors duration-300 font-medium py-1 mobile-link">About</a>
+          <a href="#services" class="text-[15px] text-slate-600 hover:text-teal-600 transition-colors duration-300 font-medium py-1 mobile-link">Services</a>
+          <a href="#portfolio" class="text-[15px] text-slate-600 hover:text-teal-600 transition-colors duration-300 font-medium py-1 mobile-link">Portfolio</a>
+          <a href="#clients" class="text-[15px] text-slate-600 hover:text-teal-600 transition-colors duration-300 font-medium py-1 mobile-link">Clients</a>
+          <a href="#contact" class="text-[15px] text-teal-600 font-semibold py-1 mobile-link">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       HERO — Calming gradient, medical cross motif, warm CTA
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-[72px] overflow-hidden">
+    <!-- Background gradient -->
+    <div class="absolute inset-0 bg-gradient-to-br from-teal-50 via-white to-sky-50"></div>
+    <!-- Decorative circles -->
+    <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-teal-100/30 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-sky-100/40 rounded-full blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full py-20 md:py-28 lg:py-32">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Left content -->
+        <div>
+          <div class="inline-flex items-center gap-2 bg-teal-100/60 text-teal-700 text-[13px] font-medium px-4 py-2 rounded-full mb-8">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            Trusted Since {{company_established_year}}
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-bold text-slate-900 leading-[1.1] tracking-tight mb-6">
+            {{company_tagline}}
+          </h1>
+
+          <p class="text-slate-500 text-lg leading-relaxed max-w-[520px] mb-10">
+            {{company_description_short}}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#services" class="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white text-[15px] font-semibold px-7 py-3.5 rounded-full transition-all duration-300 shadow-lg shadow-teal-600/25 hover:shadow-teal-600/40">
+              Our Services
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-700 text-[15px] font-semibold px-7 py-3.5 rounded-full border border-slate-200 transition-all duration-300">
+              Book Consultation
+            </a>
+          </div>
+        </div>
+
+        <!-- Right image area -->
+        <div class="relative">
+          <div class="img-placeholder aspect-[4/3] w-full rounded-3xl flex items-center justify-center shadow-2xl shadow-teal-900/10 overflow-hidden">
+            <div class="text-center text-teal-400">
+              <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg>
+              <p class="text-sm font-medium">{{hero_image}}</p>
+            </div>
+          </div>
+          <!-- Floating badge -->
+          <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3">
+            <div class="w-10 h-10 bg-teal-100 rounded-full flex items-center justify-center">
+              <svg class="w-5 h-5 text-teal-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <div>
+              <p class="text-slate-800 text-sm font-semibold">{{stat_clients}}+</p>
+              <p class="text-slate-400 text-xs">Happy Patients</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       ABOUT — Two-column with teal accent bar
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="about" class="py-20 md:py-28 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <!-- Section label -->
+      <div class="text-center mb-16 reveal">
+        <div class="inline-flex items-center gap-2 text-teal-600 text-[13px] font-semibold uppercase tracking-widest mb-4">
+          <span class="w-8 h-[2px] bg-teal-600 rounded-full"></span>
+          About Us
+          <span class="w-8 h-[2px] bg-teal-600 rounded-full"></span>
+        </div>
+        <h2 class="text-3xl md:text-4xl lg:text-[42px] font-bold text-slate-900 leading-tight tracking-tight max-w-2xl mx-auto">
+          {{about_heading}}
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start reveal">
+        <div>
+          <div class="w-12 h-1 bg-teal-500 rounded-full mb-6"></div>
+          <p class="text-slate-500 text-[16px] leading-[1.85] mb-6">{{about_description}}</p>
+          <p class="text-slate-500 text-[16px] leading-[1.85]">{{about_description_2}}</p>
+        </div>
+
+        <!-- Vision & Mission cards -->
+        <div class="space-y-6">
+          <div class="bg-gradient-to-br from-teal-50 to-sky-50 rounded-2xl p-7 border border-teal-100/50">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 bg-teal-600 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <h3 class="text-slate-800 text-lg font-semibold mb-2">Our Vision</h3>
+                <p class="text-slate-500 text-[15px] leading-relaxed">{{company_vision}}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-br from-sky-50 to-teal-50 rounded-2xl p-7 border border-sky-100/50">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 bg-teal-600 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+              </div>
+              <div>
+                <h3 class="text-slate-800 text-lg font-semibold mb-2">Our Mission</h3>
+                <p class="text-slate-500 text-[15px] leading-relaxed">{{company_mission}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       STATS — Teal gradient background, icon-driven counters
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="py-16 md:py-20 bg-gradient-to-r from-teal-600 to-teal-700 relative overflow-hidden">
+    <!-- Decorative pattern -->
+    <div class="absolute inset-0 opacity-10">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"/></svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-6 text-center reveal-stagger">
+        <div class="reveal">
+          <p class="text-4xl md:text-5xl font-bold text-white mb-2">{{stat_years}}</p>
+          <p class="text-teal-200 text-sm font-medium uppercase tracking-wider">Years Experience</p>
+        </div>
+        <div class="reveal">
+          <p class="text-4xl md:text-5xl font-bold text-white mb-2">{{stat_projects}}</p>
+          <p class="text-teal-200 text-sm font-medium uppercase tracking-wider">Projects Done</p>
+        </div>
+        <div class="reveal">
+          <p class="text-4xl md:text-5xl font-bold text-white mb-2">{{stat_clients}}</p>
+          <p class="text-teal-200 text-sm font-medium uppercase tracking-wider">Happy Clients</p>
+        </div>
+        <div class="reveal">
+          <p class="text-4xl md:text-5xl font-bold text-white mb-2">{{stat_employees}}</p>
+          <p class="text-teal-200 text-sm font-medium uppercase tracking-wider">Team Members</p>
+        </div>
+        <div class="reveal col-span-2 md:col-span-1">
+          <p class="text-4xl md:text-5xl font-bold text-white mb-2">{{stat_awards}}</p>
+          <p class="text-teal-200 text-sm font-medium uppercase tracking-wider">Awards Won</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SERVICES — 3x2 card grid with medical SVG icons
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="services" class="py-20 md:py-28 lg:py-32 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <!-- Section header -->
+      <div class="text-center mb-16 reveal">
+        <div class="inline-flex items-center gap-2 text-teal-600 text-[13px] font-semibold uppercase tracking-widest mb-4">
+          <span class="w-8 h-[2px] bg-teal-600 rounded-full"></span>
+          Our Services
+          <span class="w-8 h-[2px] bg-teal-600 rounded-full"></span>
+        </div>
+        <h2 class="text-3xl md:text-4xl lg:text-[42px] font-bold text-slate-900 leading-tight tracking-tight max-w-2xl mx-auto mb-5">
+          Comprehensive Healthcare Solutions
+        </h2>
+        <p class="text-slate-500 text-lg max-w-xl mx-auto leading-relaxed">{{services_description}}</p>
+      </div>
+
+      <!-- Service cards grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 reveal-stagger">
+        <!-- Service 1 -->
+        <div class="service-card reveal bg-white rounded-2xl p-8 border border-slate-100 shadow-sm">
+          <div class="w-14 h-14 bg-teal-50 rounded-2xl flex items-center justify-center mb-6">
+            <!-- Heart icon -->
+            <svg class="w-7 h-7 text-teal-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+          </div>
+          <h3 class="text-slate-800 text-lg font-semibold mb-3">{{service_1_title}}</h3>
+          <p class="text-slate-500 text-[15px] leading-relaxed">{{service_1_description}}</p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card reveal bg-white rounded-2xl p-8 border border-slate-100 shadow-sm">
+          <div class="w-14 h-14 bg-sky-50 rounded-2xl flex items-center justify-center mb-6">
+            <!-- Stethoscope / medical -->
+            <svg class="w-7 h-7 text-teal-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19 14.5M14.25 3.104c.251.023.501.05.75.082M19 14.5a2.25 2.25 0 00-2.25 2.25v.75a2.25 2.25 0 01-2.25 2.25H9.5a2.25 2.25 0 01-2.25-2.25v-.75A2.25 2.25 0 005 14.5"/></svg>
+          </div>
+          <h3 class="text-slate-800 text-lg font-semibold mb-3">{{service_2_title}}</h3>
+          <p class="text-slate-500 text-[15px] leading-relaxed">{{service_2_description}}</p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card reveal bg-white rounded-2xl p-8 border border-slate-100 shadow-sm">
+          <div class="w-14 h-14 bg-teal-50 rounded-2xl flex items-center justify-center mb-6">
+            <!-- Shield / protection -->
+            <svg class="w-7 h-7 text-teal-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+          </div>
+          <h3 class="text-slate-800 text-lg font-semibold mb-3">{{service_3_title}}</h3>
+          <p class="text-slate-500 text-[15px] leading-relaxed">{{service_3_description}}</p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card reveal bg-white rounded-2xl p-8 border border-slate-100 shadow-sm">
+          <div class="w-14 h-14 bg-sky-50 rounded-2xl flex items-center justify-center mb-6">
+            <!-- Medical cross -->
+            <svg class="w-7 h-7 text-teal-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+          </div>
+          <h3 class="text-slate-800 text-lg font-semibold mb-3">{{service_4_title}}</h3>
+          <p class="text-slate-500 text-[15px] leading-relaxed">{{service_4_description}}</p>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card reveal bg-white rounded-2xl p-8 border border-slate-100 shadow-sm">
+          <div class="w-14 h-14 bg-teal-50 rounded-2xl flex items-center justify-center mb-6">
+            <!-- Users / team -->
+            <svg class="w-7 h-7 text-teal-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+          </div>
+          <h3 class="text-slate-800 text-lg font-semibold mb-3">{{service_5_title}}</h3>
+          <p class="text-slate-500 text-[15px] leading-relaxed">{{service_5_description}}</p>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="service-card reveal bg-white rounded-2xl p-8 border border-slate-100 shadow-sm">
+          <div class="w-14 h-14 bg-sky-50 rounded-2xl flex items-center justify-center mb-6">
+            <!-- Clipboard / records -->
+            <svg class="w-7 h-7 text-teal-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15a2.25 2.25 0 012.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z"/></svg>
+          </div>
+          <h3 class="text-slate-800 text-lg font-semibold mb-3">{{service_6_title}}</h3>
+          <p class="text-slate-500 text-[15px] leading-relaxed">{{service_6_description}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       PORTFOLIO / WORK — 3 project cards with image placeholders
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="portfolio" class="py-20 md:py-28 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <!-- Section header -->
+      <div class="text-center mb-16 reveal">
+        <div class="inline-flex items-center gap-2 text-teal-600 text-[13px] font-semibold uppercase tracking-widest mb-4">
+          <span class="w-8 h-[2px] bg-teal-600 rounded-full"></span>
+          Our Work
+          <span class="w-8 h-[2px] bg-teal-600 rounded-full"></span>
+        </div>
+        <h2 class="text-3xl md:text-4xl lg:text-[42px] font-bold text-slate-900 leading-tight tracking-tight max-w-2xl mx-auto mb-5">
+          Featured Projects
+        </h2>
+        <p class="text-slate-500 text-lg max-w-xl mx-auto leading-relaxed">{{portfolio_description}}</p>
+      </div>
+
+      <!-- Projects grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 reveal-stagger">
+        <!-- Project 1 -->
+        <div class="reveal group">
+          <div class="img-placeholder aspect-[4/3] w-full rounded-2xl flex items-center justify-center mb-6 overflow-hidden border border-slate-100">
+            <div class="text-center text-teal-400">
+              <svg class="w-12 h-12 mx-auto mb-3 opacity-40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg>
+              <p class="text-sm font-medium">{{project_1_image}}</p>
+            </div>
+          </div>
+          <span class="inline-block text-teal-600 text-[12px] font-semibold uppercase tracking-widest mb-2">{{project_1_category}}</span>
+          <h3 class="text-slate-800 text-xl font-semibold mb-2 group-hover:text-teal-600 transition-colors">{{project_1_title}}</h3>
+          <p class="text-slate-500 text-[15px] leading-relaxed">{{project_1_description}}</p>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="reveal group">
+          <div class="img-placeholder aspect-[4/3] w-full rounded-2xl flex items-center justify-center mb-6 overflow-hidden border border-slate-100">
+            <div class="text-center text-teal-400">
+              <svg class="w-12 h-12 mx-auto mb-3 opacity-40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg>
+              <p class="text-sm font-medium">{{project_2_image}}</p>
+            </div>
+          </div>
+          <span class="inline-block text-teal-600 text-[12px] font-semibold uppercase tracking-widest mb-2">{{project_2_category}}</span>
+          <h3 class="text-slate-800 text-xl font-semibold mb-2 group-hover:text-teal-600 transition-colors">{{project_2_title}}</h3>
+          <p class="text-slate-500 text-[15px] leading-relaxed">{{project_2_description}}</p>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="reveal group">
+          <div class="img-placeholder aspect-[4/3] w-full rounded-2xl flex items-center justify-center mb-6 overflow-hidden border border-slate-100">
+            <div class="text-center text-teal-400">
+              <svg class="w-12 h-12 mx-auto mb-3 opacity-40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg>
+              <p class="text-sm font-medium">{{project_3_image}}</p>
+            </div>
+          </div>
+          <span class="inline-block text-teal-600 text-[12px] font-semibold uppercase tracking-widest mb-2">{{project_3_category}}</span>
+          <h3 class="text-slate-800 text-xl font-semibold mb-2 group-hover:text-teal-600 transition-colors">{{project_3_title}}</h3>
+          <p class="text-slate-500 text-[15px] leading-relaxed">{{project_3_description}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       CLIENTS — Trusted partners grid
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="clients" class="py-20 md:py-28 lg:py-32 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <!-- Section header -->
+      <div class="text-center mb-16 reveal">
+        <div class="inline-flex items-center gap-2 text-teal-600 text-[13px] font-semibold uppercase tracking-widest mb-4">
+          <span class="w-8 h-[2px] bg-teal-600 rounded-full"></span>
+          Trusted Partners
+          <span class="w-8 h-[2px] bg-teal-600 rounded-full"></span>
+        </div>
+        <h2 class="text-3xl md:text-4xl lg:text-[42px] font-bold text-slate-900 leading-tight tracking-tight max-w-2xl mx-auto">
+          Organizations That Trust Us
+        </h2>
+      </div>
+
+      <!-- Clients grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 mb-20 reveal-stagger">
+        <div class="reveal bg-white rounded-2xl p-6 flex items-center justify-center h-24 border border-slate-100 shadow-sm hover:shadow-md hover:border-teal-200 transition-all duration-300">
+          <p class="text-slate-600 text-[14px] font-semibold text-center">{{client_1_name}}</p>
+        </div>
+        <div class="reveal bg-white rounded-2xl p-6 flex items-center justify-center h-24 border border-slate-100 shadow-sm hover:shadow-md hover:border-teal-200 transition-all duration-300">
+          <p class="text-slate-600 text-[14px] font-semibold text-center">{{client_2_name}}</p>
+        </div>
+        <div class="reveal bg-white rounded-2xl p-6 flex items-center justify-center h-24 border border-slate-100 shadow-sm hover:shadow-md hover:border-teal-200 transition-all duration-300">
+          <p class="text-slate-600 text-[14px] font-semibold text-center">{{client_3_name}}</p>
+        </div>
+        <div class="reveal bg-white rounded-2xl p-6 flex items-center justify-center h-24 border border-slate-100 shadow-sm hover:shadow-md hover:border-teal-200 transition-all duration-300">
+          <p class="text-slate-600 text-[14px] font-semibold text-center">{{client_4_name}}</p>
+        </div>
+        <div class="reveal bg-white rounded-2xl p-6 flex items-center justify-center h-24 border border-slate-100 shadow-sm hover:shadow-md hover:border-teal-200 transition-all duration-300">
+          <p class="text-slate-600 text-[14px] font-semibold text-center">{{client_5_name}}</p>
+        </div>
+        <div class="reveal bg-white rounded-2xl p-6 flex items-center justify-center h-24 border border-slate-100 shadow-sm hover:shadow-md hover:border-teal-200 transition-all duration-300">
+          <p class="text-slate-600 text-[14px] font-semibold text-center">{{client_6_name}}</p>
+        </div>
+      </div>
+
+      <!-- Testimonial -->
+      <div class="reveal">
+        <div class="max-w-3xl mx-auto bg-white rounded-3xl p-10 md:p-14 border border-slate-100 shadow-sm text-center relative">
+          <!-- Quote icon -->
+          <div class="w-14 h-14 bg-teal-50 rounded-full flex items-center justify-center mx-auto mb-8">
+            <svg class="w-6 h-6 text-teal-500" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M11.3 2.6C6.1 5.1 3 9.3 3 14c0 3.3 2.4 6 5.4 6 2.6 0 4.6-2 4.6-4.4 0-2.3-1.7-4.2-4-4.5.3-2.4 2-4.8 4.6-6.5L11.3 2.6zm10 0C16.1 5.1 13 9.3 13 14c0 3.3 2.4 6 5.4 6 2.6 0 4.6-2 4.6-4.4 0-2.3-1.7-4.2-4-4.5.3-2.4 2-4.8 4.6-6.5L21.3 2.6z"/>
+            </svg>
+          </div>
+
+          <p class="text-slate-700 text-lg md:text-xl lg:text-[22px] leading-[1.7] font-light italic mb-10">
+            "{{testimonial_text}}"
+          </p>
+
+          <div class="flex items-center justify-center gap-4">
+            <div class="w-12 h-12 bg-teal-600 rounded-full flex items-center justify-center text-white text-lg font-semibold">
+              {{testimonial_author_initial}}
+            </div>
+            <div class="text-left">
+              <p class="text-slate-800 text-[15px] font-semibold">{{testimonial_author}}</p>
+              <p class="text-slate-400 text-[14px]">{{testimonial_position}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       CONTACT — Split layout with form and info
+  ════════════════════════════════════════════════════════════════ -->
+  <section id="contact" class="py-20 md:py-28 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <!-- Section header -->
+      <div class="text-center mb-16 reveal">
+        <div class="inline-flex items-center gap-2 text-teal-600 text-[13px] font-semibold uppercase tracking-widest mb-4">
+          <span class="w-8 h-[2px] bg-teal-600 rounded-full"></span>
+          Get In Touch
+          <span class="w-8 h-[2px] bg-teal-600 rounded-full"></span>
+        </div>
+        <h2 class="text-3xl md:text-4xl lg:text-[42px] font-bold text-slate-900 leading-tight tracking-tight max-w-2xl mx-auto mb-5">
+          Contact Us Today
+        </h2>
+        <p class="text-slate-500 text-lg max-w-xl mx-auto leading-relaxed">{{contact_description}}</p>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-10 lg:gap-16">
+        <!-- Contact info cards -->
+        <div class="lg:col-span-2 space-y-6 reveal">
+          <!-- Address -->
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 bg-teal-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+              </div>
+              <div>
+                <h4 class="text-slate-800 text-[15px] font-semibold mb-1">Our Location</h4>
+                <p class="text-slate-500 text-[14px] leading-relaxed">{{contact_address}}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 bg-teal-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+              </div>
+              <div>
+                <h4 class="text-slate-800 text-[15px] font-semibold mb-1">Phone Number</h4>
+                <p class="text-slate-500 text-[14px]">{{contact_phone}}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 bg-teal-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+              </div>
+              <div>
+                <h4 class="text-slate-800 text-[15px] font-semibold mb-1">Email Address</h4>
+                <p class="text-slate-500 text-[14px]">{{contact_email}}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social links -->
+          <div class="flex items-center gap-3 pt-2">
+            <a href="{{social_facebook}}" target="_blank" rel="noopener" class="w-10 h-10 bg-slate-100 hover:bg-teal-600 rounded-xl flex items-center justify-center text-slate-500 hover:text-white transition-all duration-300">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="{{social_twitter}}" target="_blank" rel="noopener" class="w-10 h-10 bg-slate-100 hover:bg-teal-600 rounded-xl flex items-center justify-center text-slate-500 hover:text-white transition-all duration-300">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="{{social_linkedin}}" target="_blank" rel="noopener" class="w-10 h-10 bg-slate-100 hover:bg-teal-600 rounded-xl flex items-center justify-center text-slate-500 hover:text-white transition-all duration-300">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="{{social_instagram}}" target="_blank" rel="noopener" class="w-10 h-10 bg-slate-100 hover:bg-teal-600 rounded-xl flex items-center justify-center text-slate-500 hover:text-white transition-all duration-300">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact form -->
+        <div class="lg:col-span-3 reveal">
+          <form class="bg-slate-50 rounded-3xl p-8 md:p-10 border border-slate-100">
+            <div class="grid sm:grid-cols-2 gap-5 mb-5">
+              <div>
+                <label class="text-slate-700 text-[13px] font-semibold block mb-2">Full Name</label>
+                <input type="text" placeholder="Your full name" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-700 text-[15px] placeholder:text-slate-300 transition-colors duration-300">
+              </div>
+              <div>
+                <label class="text-slate-700 text-[13px] font-semibold block mb-2">Email Address</label>
+                <input type="email" placeholder="you@example.com" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-700 text-[15px] placeholder:text-slate-300 transition-colors duration-300">
+              </div>
+            </div>
+            <div class="mb-5">
+              <label class="text-slate-700 text-[13px] font-semibold block mb-2">Phone Number</label>
+              <input type="tel" placeholder="Your phone number" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-700 text-[15px] placeholder:text-slate-300 transition-colors duration-300">
+            </div>
+            <div class="mb-5">
+              <label class="text-slate-700 text-[13px] font-semibold block mb-2">Subject</label>
+              <input type="text" placeholder="How can we help?" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-700 text-[15px] placeholder:text-slate-300 transition-colors duration-300">
+            </div>
+            <div class="mb-8">
+              <label class="text-slate-700 text-[13px] font-semibold block mb-2">Message</label>
+              <textarea rows="4" placeholder="Tell us about your needs..." class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-700 text-[15px] placeholder:text-slate-300 resize-none transition-colors duration-300"></textarea>
+            </div>
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-teal-600 hover:bg-teal-700 text-white text-[15px] font-semibold px-8 py-3.5 rounded-full transition-all duration-300 shadow-lg shadow-teal-600/25 hover:shadow-teal-600/40">
+              Send Message
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FOOTER — Teal dark background, multi-column
+  ════════════════════════════════════════════════════════════════ -->
+  <footer class="bg-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <!-- Main footer content -->
+      <div class="py-16 grid md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 border-b border-slate-800">
+        <!-- Company info -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-2.5 mb-5">
+            <div class="w-9 h-9 bg-teal-600 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+              </svg>
+            </div>
+            <span class="text-white text-[16px] font-semibold tracking-tight">{{company_name}}</span>
+          </div>
+          <p class="text-slate-400 text-[15px] leading-relaxed max-w-md mb-6">{{footer_description}}</p>
+          <div class="flex items-center gap-3">
+            <a href="{{social_facebook}}" target="_blank" rel="noopener" class="w-9 h-9 bg-slate-800 hover:bg-teal-600 rounded-lg flex items-center justify-center text-slate-400 hover:text-white transition-all duration-300">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="{{social_twitter}}" target="_blank" rel="noopener" class="w-9 h-9 bg-slate-800 hover:bg-teal-600 rounded-lg flex items-center justify-center text-slate-400 hover:text-white transition-all duration-300">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="{{social_linkedin}}" target="_blank" rel="noopener" class="w-9 h-9 bg-slate-800 hover:bg-teal-600 rounded-lg flex items-center justify-center text-slate-400 hover:text-white transition-all duration-300">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="{{social_instagram}}" target="_blank" rel="noopener" class="w-9 h-9 bg-slate-800 hover:bg-teal-600 rounded-lg flex items-center justify-center text-slate-400 hover:text-white transition-all duration-300">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick links -->
+        <div>
+          <h4 class="text-white text-[14px] font-semibold mb-5 uppercase tracking-wider">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="#about" class="text-slate-400 text-[14px] hover:text-teal-400 transition-colors duration-300">About Us</a></li>
+            <li><a href="#services" class="text-slate-400 text-[14px] hover:text-teal-400 transition-colors duration-300">Our Services</a></li>
+            <li><a href="#portfolio" class="text-slate-400 text-[14px] hover:text-teal-400 transition-colors duration-300">Portfolio</a></li>
+            <li><a href="#clients" class="text-slate-400 text-[14px] hover:text-teal-400 transition-colors duration-300">Testimonials</a></li>
+            <li><a href="#contact" class="text-slate-400 text-[14px] hover:text-teal-400 transition-colors duration-300">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact info -->
+        <div>
+          <h4 class="text-white text-[14px] font-semibold mb-5 uppercase tracking-wider">Contact Info</h4>
+          <ul class="space-y-3">
+            <li class="text-slate-400 text-[14px]">{{contact_address}}</li>
+            <li class="text-slate-400 text-[14px]">{{contact_phone}}</li>
+            <li class="text-slate-400 text-[14px]">{{contact_email}}</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-slate-500 text-[13px]">
+          &copy; {{current_year}} {{company_name}}. All rights reserved.
+        </p>
+        <p class="text-slate-600 text-[12px]">
+          Caring for your health, every step of the way.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SCRIPTS — Mobile menu toggle + Scroll reveal (IntersectionObserver)
+  ════════════════════════════════════════════════════════════════ -->
+  <script>
+    // Mobile menu toggle
+    (function() {
+      var toggle = document.getElementById('menuToggle');
+      var menu = document.getElementById('mobileMenu');
+      var links = menu.querySelectorAll('.mobile-link');
+
+      toggle.addEventListener('click', function() {
+        toggle.classList.toggle('is-active');
+        menu.classList.toggle('is-open');
+      });
+
+      links.forEach(function(link) {
+        link.addEventListener('click', function() {
+          toggle.classList.remove('is-active');
+          menu.classList.remove('is-open');
+        });
+      });
+    })();
+
+    // Scroll reveal with IntersectionObserver
+    (function() {
+      var reveals = document.querySelectorAll('.reveal');
+
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(function(el) { el.classList.add('is-visible'); });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -50px 0px'
+      });
+
+      reveals.forEach(function(el) { observer.observe(el); });
+    })();
+
+    // Navbar background on scroll
+    (function() {
+      var nav = document.querySelector('nav');
+      var lastScroll = 0;
+      var ticking = false;
+
+      window.addEventListener('scroll', function() {
+        if (!ticking) {
+          window.requestAnimationFrame(function() {
+            var currentScroll = window.pageYOffset;
+            if (currentScroll > lastScroll && currentScroll > 200) {
+              nav.style.transform = 'translateY(-100%)';
+              nav.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+            } else {
+              nav.style.transform = 'translateY(0)';
+            }
+            lastScroll = currentScroll;
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

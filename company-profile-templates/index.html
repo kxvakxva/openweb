@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenWeb — Buat Website Company Profile Profesional dalam Hitungan Menit</title>
+  <meta name="description" content="Buat website company profile profesional dalam hitungan menit. Pilih template, isi data, langsung jadi. Tanpa coding." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { 
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            'surface': '#09090b',
+            'surface-card': '#111113',
+            'surface-elevated': '#18181b',
+            'surface-border': '#27272a',
+            'brand': '#f54e00',
+            'brand-hover': '#ff6a2a',
+            'text-primary': '#fafafa',
+            'text-secondary': '#a1a1aa',
+            'text-muted': '#71717a',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #09090b; color: #fafafa; }
+
+    .display-hero { letter-spacing: -0.04em; line-height: 1.05; }
+    .section-heading { letter-spacing: -0.025em; line-height: 1.15; }
+
+    .card-dark {
+      background: #111113;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.3s ease;
+    }
+    .card-dark:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-primary {
+      background-color: #f54e00;
+      color: white;
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover {
+      background-color: #ff6a2a;
+      box-shadow: 0 8px 30px rgba(245, 78, 0, 0.3);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: #a1a1aa;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.2s ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fafafa;
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: all 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    
+    .preview-frame-container { 
+      aspect-ratio: 16 / 10;
+      position: relative; 
+      overflow: hidden; 
+      border-radius: 8px; 
+      margin-bottom: 1rem; 
+      background: #18181b; 
+      border: 1px solid rgba(255, 255, 255, 0.04); 
+    }
+    .preview-frame-container iframe { 
+      position: absolute; 
+      top: 0; left: 0; 
+      width: 1440px; height: 900px; 
+      transform-origin: top left;
+      transform: scale(0.35);
+      border: 0; 
+      pointer-events: none; 
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(245, 78, 0, 0.06) 0%, transparent 70%);
+      top: 40%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    /* Mobile menu */
+    .mobile-menu { display: none; }
+    .mobile-menu.open { display: flex; }
+  </style>
+</head>
+
+<body class="antialiased min-h-screen font-sans">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="fixed top-0 w-full z-[100] bg-surface/90 backdrop-blur-lg border-b border-white/[0.04]">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center space-x-2.5">
+        <div class="w-7 h-7 bg-brand rounded-lg flex items-center justify-center font-bold text-white text-xs">O</div>
+        <span class="text-lg font-bold tracking-tight text-text-primary">Open<span class="text-brand">Web</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="templates.html" class="text-sm font-medium text-text-muted hover:text-text-primary transition-colors">Templates</a>
+        <a href="#cara-kerja" class="text-sm font-medium text-text-muted hover:text-text-primary transition-colors">Cara Kerja</a>
+        <a href="#harga" class="text-sm font-medium text-text-muted hover:text-text-primary transition-colors">Harga</a>
+      </div>
+
+      <!-- Desktop CTA -->
+      <div class="hidden md:flex items-center space-x-3">
+        <a href="templates.html" class="btn-primary px-5 py-2 rounded-full text-xs font-bold">Lihat Template</a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button onclick="document.getElementById('mobileMenu').classList.toggle('open')" class="md:hidden text-text-primary">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu flex-col bg-surface border-t border-white/[0.04] px-6 py-4 space-y-3 md:hidden">
+      <a href="templates.html" class="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors py-2">Templates</a>
+      <a href="#cara-kerja" class="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors py-2">Cara Kerja</a>
+      <a href="#harga" class="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors py-2">Harga</a>
+      <a href="templates.html" class="btn-primary px-5 py-3 rounded-full text-sm font-bold text-center">Lihat Template</a>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="relative min-h-screen flex items-center justify-center text-center overflow-hidden">
+    <div class="hero-glow"></div>
+    <div class="max-w-4xl mx-auto px-6 relative z-10">
+      <!-- Badge -->
+      <div class="inline-flex items-center space-x-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 mb-8 reveal">
+        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+        <span class="text-xs font-medium text-text-secondary">10+ template siap pakai</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 display-hero reveal text-text-primary">
+        Website Company Profile<br/>
+        <span class="text-brand">Jadi dalam Menit.</span>
+      </h1>
+      <p class="text-base sm:text-lg text-text-secondary max-w-2xl mx-auto mb-10 reveal leading-relaxed">
+        Pilih template, isi data perusahaan, langsung download. Tanpa coding, tanpa ribet. Cocok untuk UMKM, startup, dan bisnis profesional.
+      </p>
+      <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="templates.html" class="btn-primary px-10 py-4 rounded-full font-bold text-base shadow-xl shadow-brand/15 hover:scale-105 transition-all w-full sm:w-auto">
+          Pilih Template Gratis
+        </a>
+        <a href="#cara-kerja" class="btn-ghost px-8 py-4 rounded-full font-bold text-base w-full sm:w-auto">
+          Lihat Cara Kerja
+        </a>
+      </div>
+
+      <!-- Subtle stats -->
+      <div class="mt-14 reveal flex flex-wrap items-center justify-center gap-8 text-text-muted text-xs font-mono uppercase tracking-wider">
+        <span>10+ Template</span>
+        <span class="text-white/10">|</span>
+        <span>Gratis</span>
+        <span class="text-white/10">|</span>
+        <span>Tanpa Coding</span>
+        <span class="text-white/10">|</span>
+        <span>Responsive</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TEMPLATE GALLERY ==================== -->
+  <section id="templates" class="py-20 sm:py-28">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-14 reveal">
+        <p class="text-brand text-xs font-bold uppercase tracking-[0.2em] mb-3 font-mono">Template Gallery</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-text-primary section-heading mb-4">Pilih Template, Langsung Preview</h2>
+        <p class="text-text-secondary max-w-xl mx-auto">Klik template untuk lihat preview full. Semua template responsive, cepat, dan siap pakai untuk berbagai industri.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Featured 1: Corporate -->
+        <a href="./output/template-1-corporate-output.html" class="card-dark p-5 rounded-xl block reveal">
+          <div class="preview-frame-container"><iframe src="./output/template-1-corporate-output.html" loading="lazy"></iframe></div>
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-sm text-text-primary mb-0.5">Corporate Elite</h3>
+              <p class="text-text-muted text-[10px] font-mono uppercase tracking-wider">Formal / Perusahaan</p>
+            </div>
+            <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+        </a>
+
+        <!-- Featured 2: Creative -->
+        <a href="./output/template-4-creative-output.html" class="card-dark p-5 rounded-xl block reveal">
+          <div class="preview-frame-container"><iframe src="./output/template-4-creative-output.html" loading="lazy"></iframe></div>
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-sm text-text-primary mb-0.5">Creative Flow</h3>
+              <p class="text-text-muted text-[10px] font-mono uppercase tracking-wider">Agency / Kreatif</p>
+            </div>
+            <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+        </a>
+      </div>
+
+      <!-- CTA to all templates -->
+      <div class="text-center mt-10 reveal">
+        <a href="templates.html" class="btn-ghost px-8 py-3.5 rounded-full font-bold text-sm inline-flex items-center space-x-2">
+          <span>Lihat Semua 10+ Template</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CARA KERJA ==================== -->
+  <section id="cara-kerja" class="py-20 sm:py-28 border-t border-surface-border">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-16 reveal">
+        <p class="text-brand text-xs font-bold uppercase tracking-[0.2em] mb-3 font-mono">Cara Kerja</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-text-primary section-heading">3 Langkah, Langsung Jadi</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center reveal">
+          <div class="w-14 h-14 bg-brand/10 border border-brand/20 rounded-2xl flex items-center justify-center mx-auto mb-5">
+            <span class="text-brand font-bold text-lg">1</span>
+          </div>
+          <h3 class="text-lg font-bold text-text-primary mb-2">Pilih Template</h3>
+          <p class="text-sm text-text-muted leading-relaxed">Browse 10+ template premium. Klik untuk preview langsung. Pilih yang cocok dengan bisnis kamu.</p>
+        </div>
+
+        <div class="text-center reveal">
+          <div class="w-14 h-14 bg-brand/10 border border-brand/20 rounded-2xl flex items-center justify-center mx-auto mb-5">
+            <span class="text-brand font-bold text-lg">2</span>
+          </div>
+          <h3 class="text-lg font-bold text-text-primary mb-2">Isi Data Perusahaan</h3>
+          <p class="text-sm text-text-muted leading-relaxed">Masukkan nama, deskripsi, layanan, portfolio, dan kontak. Sistem kami yang handle sisanya.</p>
+        </div>
+
+        <div class="text-center reveal">
+          <div class="w-14 h-14 bg-brand/10 border border-brand/20 rounded-2xl flex items-center justify-center mx-auto mb-5">
+            <span class="text-brand font-bold text-lg">3</span>
+          </div>
+          <h3 class="text-lg font-bold text-text-primary mb-2">Download & Publish</h3>
+          <p class="text-sm text-text-muted leading-relaxed">Download file HTML langsung atau order versi PDF/PowerPoint. Website kamu siap online.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HARGA / CTA ==================== -->
+  <section id="harga" class="py-20 sm:py-28 border-t border-surface-border">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-14 reveal">
+        <p class="text-brand text-xs font-bold uppercase tracking-[0.2em] mb-3 font-mono">Harga</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-text-primary section-heading">Mulai Gratis, Upgrade Kapan Saja</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Free -->
+        <div class="card-dark p-8 rounded-2xl reveal hover:translate-y-0">
+          <div class="text-xs font-bold text-text-muted uppercase tracking-widest mb-4 font-mono">Gratis</div>
+          <div class="text-4xl font-bold text-text-primary mb-1">Rp 0</div>
+          <p class="text-text-muted text-sm mb-8">Selamanya gratis</p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center space-x-3 text-sm text-text-secondary">
+              <svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>Semua 10+ template</span>
+            </li>
+            <li class="flex items-center space-x-3 text-sm text-text-secondary">
+              <svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>Download file HTML</span>
+            </li>
+            <li class="flex items-center space-x-3 text-sm text-text-secondary">
+              <svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>Responsive design</span>
+            </li>
+            <li class="flex items-center space-x-3 text-sm text-text-secondary">
+              <svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>Unlimited revisi sendiri</span>
+            </li>
+          </ul>
+          <a href="templates.html" class="btn-ghost w-full py-3 rounded-full font-bold text-sm text-center block">Mulai Sekarang</a>
+        </div>
+
+        <!-- Pro -->
+        <div class="relative card-dark p-8 rounded-2xl reveal hover:translate-y-0 border-brand/30">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand text-white text-[10px] font-bold uppercase tracking-widest px-4 py-1 rounded-full">Popular</div>
+          <div class="text-xs font-bold text-brand uppercase tracking-widest mb-4 font-mono">Pro</div>
+          <div class="text-4xl font-bold text-text-primary mb-1">Rp 150rb</div>
+          <p class="text-text-muted text-sm mb-8">Sekali bayar</p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center space-x-3 text-sm text-text-secondary">
+              <svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>Semua fitur Gratis</span>
+            </li>
+            <li class="flex items-center space-x-3 text-sm text-text-secondary">
+              <svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>File PDF company profile</span>
+            </li>
+            <li class="flex items-center space-x-3 text-sm text-text-secondary">
+              <svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>File PowerPoint editable</span>
+            </li>
+            <li class="flex items-center space-x-3 text-sm text-text-secondary">
+              <svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>Bantuan setup & revisi 1x</span>
+            </li>
+          </ul>
+          <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20order%20paket%20Pro%20OpenWeb" target="_blank" class="btn-primary w-full py-3 rounded-full font-bold text-sm text-center block">Order via WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-16 border-t border-surface-border">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <!-- Brand -->
+        <div class="sm:col-span-2 lg:col-span-1">
+          <a href="#" class="flex items-center space-x-2 mb-4">
+            <div class="w-8 h-8 bg-brand rounded-lg flex items-center justify-center font-bold text-white text-sm">O</div>
+            <span class="text-lg font-bold text-text-primary">Open<span class="text-brand">Web</span></span>
+          </a>
+          <p class="text-text-muted text-sm leading-relaxed">Company profile builder untuk bisnis Indonesia. Cepat, profesional, tanpa coding.</p>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h4 class="text-xs font-bold text-text-muted uppercase tracking-widest mb-4">Navigasi</h4>
+          <ul class="space-y-2.5">
+            <li><a href="templates.html" class="text-sm text-text-secondary hover:text-text-primary transition-colors">Templates</a></li>
+            <li><a href="#cara-kerja" class="text-sm text-text-secondary hover:text-text-primary transition-colors">Cara Kerja</a></li>
+            <li><a href="#harga" class="text-sm text-text-secondary hover:text-text-primary transition-colors">Harga</a></li>
+            <li><a href="create.html" class="text-sm text-text-secondary hover:text-text-primary transition-colors">Buat Profile</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="text-xs font-bold text-text-muted uppercase tracking-widest mb-4">Kontak</h4>
+          <ul class="space-y-2.5">
+            <li>
+              <a href="https://wa.me/6281234567890" target="_blank" class="text-sm text-text-secondary hover:text-green-400 transition-colors flex items-center space-x-2">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                <span>+62 812-3456-7890</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:hello@openweb.id" class="text-sm text-text-secondary hover:text-text-primary transition-colors flex items-center space-x-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <span>hello@openweb.id</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://instagram.com/openweb.id" target="_blank" class="text-sm text-text-secondary hover:text-pink-400 transition-colors flex items-center space-x-2">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                <span>@openweb.id</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- CTA -->
+        <div>
+          <h4 class="text-xs font-bold text-text-muted uppercase tracking-widest mb-4">Mulai Sekarang</h4>
+          <p class="text-sm text-text-muted mb-4 leading-relaxed">Buat company profile profesional untuk bisnis kamu hari ini.</p>
+          <a href="templates.html" class="btn-primary px-6 py-2.5 rounded-full text-sm font-bold inline-block">Pilih Template</a>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="pt-8 border-t border-surface-border flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-text-muted">&copy; 2025 OpenWeb. All rights reserved.</p>
+        <div class="flex space-x-6 text-xs text-text-muted">
+          <a href="#" class="hover:text-text-primary transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-text-primary transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Close mobile menu on link click
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.remove('open');
+      });
+    });
+
+    // Scale iframes to fit container
+    function scaleIframes() {
+      document.querySelectorAll('.preview-frame-container').forEach(container => {
+        const iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        const scale = container.offsetWidth / 1440;
+        iframe.style.transform = `scale(${scale})`;
+      });
+    }
+    window.addEventListener('load', scaleIframes);
+    window.addEventListener('resize', scaleIframes);
+  </script>
+</body>
+
+</html>
